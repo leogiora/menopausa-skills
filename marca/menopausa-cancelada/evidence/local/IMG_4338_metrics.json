@@ -1,0 +1,32 @@
+{
+  "file": "C:/Users/leogi/Desktop/Post Meno 26.10 - Reels 1/IMG_4338.MOV",
+  "duration": 99.908005,
+  "width": 1080,
+  "height": 1920,
+  "fps": "30/1",
+  "has_audio": true,
+  "scene_threshold": 0.3,
+  "cuts": [],
+  "cuts_per_10s": 0.0,
+  "shot_seconds": {
+    "n": 1,
+    "median": 99.91,
+    "min": 99.91,
+    "max": 99.91,
+    "p25": 99.908005,
+    "p75": 99.908005
+  },
+  "pauses_seconds": {
+    "n": 33,
+    "median": 0.35,
+    "min": 0.22,
+    "max": 4.13,
+    "p25": 0.29,
+    "p75": 0.47
+  },
+  "loudness": {
+    "integrated_lufs": -18.5,
+    "lra_lu": 4.7,
+    "true_peak_dbfs": -0.1
+  }
+}

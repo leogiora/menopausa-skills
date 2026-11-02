@@ -1,0 +1,48 @@
+{
+  "file": "C:/Users/leogi/Desktop/Depoimento - Kit's.mp4",
+  "duration": 120.587133,
+  "width": 1080,
+  "height": 1920,
+  "fps": "30000/1001",
+  "has_audio": true,
+  "scene_threshold": 0.3,
+  "cuts": [
+    6.27,
+    9.34,
+    17.85,
+    21.65,
+    30.23,
+    55.76,
+    57.72,
+    59.56,
+    60.73,
+    66.17,
+    69.47,
+    71.37,
+    80.91,
+    84.48,
+    86.89,
+    91.46,
+    97.73,
+    101.17,
+    102.94,
+    105.44,
+    106.37,
+    110.64
+  ],
+  "cuts_per_10s": 1.82,
+  "shot_seconds": {
+    "n": 23,
+    "median": 3.57,
+    "min": 0.93,
+    "max": 25.53,
+    "p25": 1.96,
+    "p75": 6.27
+  },
+  "pauses_seconds": null,
+  "loudness": {
+    "integrated_lufs": -23.0,
+    "lra_lu": 3.2,
+    "true_peak_dbfs": -4.6
+  }
+}

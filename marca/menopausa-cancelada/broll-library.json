@@ -1,0 +1,222 @@
+{
+  "$comment": "B-roll selecionado (Envato ou próprio). Regras do DNA: ilustrar o substantivo concreto falado, 1,4–3 s, metade superior em tela dividida. Prioridade: mulheres brasileiras maduras, contextos reais. Preview com marca-d'água NUNCA vai para o render final.",
+  "version": "0.1",
+  "updated": "2026-10-26",
+  "verified_categories": [
+    "stock_mulher_madura_sintoma (esquecimento, dor de cabeça, mão no rosto, confusão)",
+    "render_medico_3d (cérebro, neurônios, moléculas, órgãos com brilho vermelho de dor)",
+    "detalhe_objeto (tomada, medidor de glicose, unha, ovos/peixe, monitor ECG)",
+    "clipe_humor_terceiro (só no gancho do F1, com crédito)"
+  ],
+  "query_tips": {
+    "$comment": "Consultas que funcionaram no Envato MCP (teste de 2026-10-26).",
+    "pt_en": [
+      {
+        "pt": "mulher brasileira madura",
+        "en": "mature brazilian woman",
+        "filters": {
+          "orientation": "vertical"
+        },
+        "result": "3 resultados relevantes (lefttoright)"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "mapa-mundi-zoom-brasil",
+      "envato_url": null,
+      "title": "mapa-mundi_zoom-brasil_1080x1920_12s.mp4 (asset do projeto)",
+      "author": "equipe",
+      "phrase": "Existe um mapa do mundo… Já o Brasil, por inteiro, tá na pior cor.",
+      "keyword": "mapa / Brasil",
+      "category": "asset_de_projeto",
+      "license": {
+        "status": "proprio",
+        "project": "Post Meno 26.10 - Reels 1",
+        "proof": "arquivo na pasta do projeto"
+      },
+      "local_file": "mapa-mundi_zoom-brasil_1080x1920_12s.mp4",
+      "in_s": null,
+      "out_s": null,
+      "approval": "nao_avaliado",
+      "notes": "Proposto para IMG_4338"
+    },
+    {
+      "id": "blood-sample-tubes-TF2CTSZ",
+      "envato_url": "https://elements.envato.com/blood-sample-tubes-TF2CTSZ",
+      "title": "Blood sample tubes.",
+      "author": "megafilm",
+      "phrase": "quem tem mais essa substância no sangue",
+      "keyword": "sangue",
+      "category": "detalhe_objeto",
+      "license": {
+        "status": "pendente",
+        "project": "Post Meno 26.10 - Reels 1",
+        "proof": ""
+      },
+      "local_file": "",
+      "in_s": null,
+      "out_s": null,
+      "approval": "substituido",
+      "notes": "candidato IMG_4338; alt: vertical-video-close-up-of-small-glass-flasks-cont-AKFZ8A8 (DC_Studio) | substituído por arquivo da biblioteca da equipe"
+    },
+    {
+      "id": "thinking-senior-black-woman-DQTHF5N",
+      "envato_url": "https://elements.envato.com/thinking-senior-black-woman-and-glasses-at-house-w-DQTHF5N",
+      "title": "Thinking, senior black woman and glasses at house with memory, reflection",
+      "author": "YuriArcursPeopleimages",
+      "phrase": "menos demência",
+      "keyword": "demência",
+      "category": "stock_mulher_madura_sintoma",
+      "license": {
+        "status": "pendente",
+        "project": "Post Meno 26.10 - Reels 1",
+        "proof": ""
+      },
+      "local_file": "",
+      "in_s": null,
+      "out_s": null,
+      "approval": "substituido",
+      "notes": "candidato IMG_4338 | substituído por arquivo da biblioteca da equipe"
+    },
+    {
+      "id": "woman-holding-fish-oil-softgel-MD2JYQF",
+      "envato_url": "https://elements.envato.com/woman-holding-fish-oil-softgel-with-water-omega-3--MD2JYQF",
+      "title": "Woman Holding Fish Oil Softgel With Water Omega 3 Daily Supplement",
+      "author": "stockscountry",
+      "phrase": "ela vem de uma gordura que você provavelmente já ouviu falar",
+      "keyword": "gordura (ômega 3)",
+      "category": "detalhe_objeto",
+      "license": {
+        "status": "pendente",
+        "project": "Post Meno 26.10 - Reels 1",
+        "proof": ""
+      },
+      "local_file": "",
+      "in_s": null,
+      "out_s": null,
+      "approval": "substituido",
+      "notes": "candidato IMG_4338 | substituído por arquivo da biblioteca da equipe"
+    },
+    {
+      "id": "high-contrast-3d-human-brain-WMPEN2M",
+      "envato_url": "https://elements.envato.com/high-contrast-3d-human-brain-cinematic-digital-ren-WMPEN2M",
+      "title": "High-Contrast 3D Human Brain – Cinematic Digital Render",
+      "author": "SRGraphics101",
+      "phrase": "tem um tipo que chega no cérebro",
+      "keyword": "cérebro",
+      "category": "render_medico_3d",
+      "license": {
+        "status": "pendente",
+        "project": "Post Meno 26.10 - Reels 1",
+        "proof": ""
+      },
+      "local_file": "",
+      "in_s": null,
+      "out_s": null,
+      "approval": "substituido",
+      "notes": "candidato IMG_4338; alt: 3d-human-brain-with-moving-neuron-signals-2T65LD4 (GarryKillian) | substituído por arquivo da biblioteca da equipe"
+    },
+    {
+      "id": "mature-adult-checking-blood-sugar-at-home",
+      "envato_url": null,
+      "title": "mature-adult-checking-blood-sugar-at-home-2026-09-17-13-47-39-utc.mp4",
+      "author": "biblioteca da equipe",
+      "phrase": "",
+      "keyword": "sangue",
+      "category": "biblioteca_equipe",
+      "license": {
+        "status": "biblioteca_equipe",
+        "project": "Post Meno 26.10 - Reels 1",
+        "proof": "arquivo em Downloads/Brolls - Menopausa"
+      },
+      "local_file": "C:/Users/leogi/Downloads/Brolls - Menopausa/mature-adult-checking-blood-sugar-at-home-2026-09-17-13-47-39-utc.mp4",
+      "in_s": 0.0,
+      "out_s": null,
+      "approval": "nao_avaliado",
+      "notes": "usado em IMG_4338 final.mp4"
+    },
+    {
+      "id": "pensive-senior-woman-resting-chin-on-hand-indoors",
+      "envato_url": null,
+      "title": "pensive-senior-woman-resting-chin-on-hand-indoors-2026-10-02-18-12-19-utc.mov",
+      "author": "biblioteca da equipe",
+      "phrase": "",
+      "keyword": "demência",
+      "category": "biblioteca_equipe",
+      "license": {
+        "status": "biblioteca_equipe",
+        "project": "Post Meno 26.10 - Reels 1",
+        "proof": "arquivo em Downloads/Brolls - Menopausa"
+      },
+      "local_file": "C:/Users/leogi/Downloads/Brolls - Menopausa/pensive-senior-woman-resting-chin-on-hand-indoors-2026-10-02-18-12-19-utc.mov",
+      "in_s": 2.0,
+      "out_s": null,
+      "approval": "nao_avaliado",
+      "notes": "usado em IMG_4338 final.mp4"
+    },
+    {
+      "id": "omega-three-rich-foods-and-supplements-displayed",
+      "envato_url": null,
+      "title": "omega-three-rich-foods-and-supplements-displayed-2026-09-18-03-04-35-utc.mp4",
+      "author": "biblioteca da equipe",
+      "phrase": "",
+      "keyword": "gordura (ômega 3)",
+      "category": "biblioteca_equipe",
+      "license": {
+        "status": "biblioteca_equipe",
+        "project": "Post Meno 26.10 - Reels 1",
+        "proof": "arquivo em Downloads/Brolls - Menopausa"
+      },
+      "local_file": "C:/Users/leogi/Downloads/Brolls - Menopausa/omega-three-rich-foods-and-supplements-displayed-2026-09-18-03-04-35-utc.mp4",
+      "in_s": 2.0,
+      "out_s": null,
+      "approval": "nao_avaliado",
+      "notes": "usado em IMG_4338 final.mp4"
+    },
+    {
+      "id": "glowing-3d-human-brain-with-neural-activity",
+      "envato_url": null,
+      "title": "glowing-3d-human-brain-with-neural-activity-2026-09-17-22-27-45-utc.MP4",
+      "author": "biblioteca da equipe",
+      "phrase": "",
+      "keyword": "cérebro",
+      "category": "biblioteca_equipe",
+      "license": {
+        "status": "biblioteca_equipe",
+        "project": "Post Meno 26.10 - Reels 1",
+        "proof": "arquivo em Downloads/Brolls - Menopausa"
+      },
+      "local_file": "C:/Users/leogi/Downloads/Brolls - Menopausa/glowing-3d-human-brain-with-neural-activity-2026-09-17-22-27-45-utc.MP4",
+      "in_s": 0.3,
+      "out_s": null,
+      "approval": "nao_avaliado",
+      "notes": "usado em IMG_4338 final.mp4"
+    }
+  ],
+  "item_schema": {
+    "id": "slug",
+    "envato_url": "https://elements.envato.com/...",
+    "title": "",
+    "author": "",
+    "phrase": "frase da transcrição que ele ilustra",
+    "keyword": "substantivo ilustrado",
+    "category": "uma de verified_categories",
+    "license": {
+      "status": "licenciado | pendente | preview_marca_dagua",
+      "project": "",
+      "proof": ""
+    },
+    "local_file": "",
+    "in_s": null,
+    "out_s": null,
+    "approval": "aprovado | reprovado | nao_avaliado",
+    "notes": ""
+  },
+  "team_library": {
+    "path": "C:/Users/leogi/Downloads/Brolls - Menopausa",
+    "files": 82,
+    "sources": "downloads Envato Elements (sufixo -utc), Pexels (nome numérico), Adobe Stock, gerações de IA",
+    "license_note": "Biblioteca baixada pela equipe. Consultar primeiro, antes do Envato MCP. Confirmar com a equipe a licença de cada arquivo usado."
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "$comment": "Parâmetros consumidos pelo motor de edição (video-use / hyperframes). status: verificado | observado_1x | hipotese | nao_verificado. null = não medido: NÃO preencher com chute; usar o default genérico indicado e registrar no relatório.",
+  "version": "0.1",
+  "updated": "2026-10-26",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "status": "verificado"
+  },
+  "palette": {
+    "$comment": "Amostrado de vídeo comprimido, ±10 por canal. Trocar pelos hex oficiais quando houver guia.",
+    "cta_red_box": "#EA231E",
+    "cta_red_pill": "#E83439",
+    "cta_purple_box": "#602963",
+    "promo_word_highlight": "#4E0653",
+    "desk_caption_yellow": "#E2D053",
+    "endcard_lilac_bg": "#CFB5E2",
+    "endcard_purple_banner": "#804B96",
+    "endcard_gold_text": "#F7D88B",
+    "endcard_live_button": "#AF2727",
+    "desk_backlight": "#A6D1FD",
+    "text_primary": "#FFFFFF",
+    "status": "verificado"
+  },
+  "captions": {
+    "L1_dinamica_minuscula": {
+      "case": "lower",
+      "color": "#FFFFFF",
+      "weight": "semibold",
+      "words_per_chunk": [
+        1,
+        3
+      ],
+      "position_y_fullframe": "dinamica_abaixo_do_queixo_min_0.77",
+      "position_y_split": "base_da_metade_superior",
+      "shadow": "suave",
+      "emphasis": {
+        "case": "upper",
+        "weight": "bold",
+        "scale": 1.6,
+        "color": "#FFFFFF",
+        "emoji_allowed": true,
+        "font_size_px_max": 128
+      },
+      "font_family": null,
+      "status": "verificado",
+      "font_status": "nao_verificado",
+      "font_size_px": 84
+    },
+    "L2_bancada": {
+      "case": "upper",
+      "color": "#FFFFFF",
+      "highlight_color": "#E2D053",
+      "weight": "bold",
+      "stroke": "#000000",
+      "position_y": 0.68,
+      "font_family": null,
+      "status": "verificado"
+    },
+    "L3_karaoke": {
+      "case": "upper",
+      "color": "#FFFFFF",
+      "active_word_box": "#4E0653",
+      "condensed": true,
+      "words_per_line": [
+        3,
+        4
+      ],
+      "position_y": 0.78,
+      "font_family": null,
+      "status": "observado_1x"
+    }
+  },
+  "cta_kit": {
+    "date_time_box": {
+      "fill": "#EA231E",
+      "text": "#FFFFFF",
+      "lines": [
+        "19:30",
+        "DA NOITE"
+      ],
+      "status": "verificado"
+    },
+    "keyword_box": {
+      "fill": "#602963",
+      "text": "#FFFFFF",
+      "quoted_keyword": true,
+      "subline": "COMENTE AGORA MESMO",
+      "status": "verificado"
+    },
+    "live_pill": {
+      "fill": "#E83439",
+      "text": "AO VIVO",
+      "status": "verificado"
+    },
+    "endcard_3d": {
+      "bg": "#CFB5E2",
+      "banner": "#804B96",
+      "text_fill": "#F7D88B",
+      "extrude": true,
+      "button": "#AF2727",
+      "status": "observado_1x"
+    },
+    "keyword_entry_motion": {
+      "type": "slide_lateral",
+      "status": "observado_1x"
+    }
+  },
+  "cuts_engine_defaults": {
+    "$comment": "Valores genéricos do video-use até calibrar com exports originais com áudio. NÃO são da marca.",
+    "pad_before_ms": 50,
+    "pad_after_ms": 80,
+    "min_silence_cut_ms": 400,
+    "audio_fade_ms": 30,
+    "never_cut_inside_word": true,
+    "status": "default_generico_nao_calibrado"
+  },
+  "formats": {
+    "F1_react_split": {
+      "briefing_profile": "A+B",
+      "refs": [
+        "De7HKbhhZc1",
+        "De5EPSlhHNe"
+      ],
+      "duration_s": [
+        67,
+        71
+      ],
+      "cuts_per_10s": [
+        1.5,
+        2.0
+      ],
+      "shot_median_s": 3.0,
+      "structure": [
+        "hook_clip_terceiro_topo+apresentadora_embaixo",
+        "explicacao_com_broll_split",
+        "apresentadora_tela_cheia",
+        "cta_kit"
+      ],
+      "hook_segment_hard_cuts": false,
+      "title_box": {
+        "fill": "#FFFFFF",
+        "text": "#000000",
+        "rounded": true,
+        "status": "observado_1x"
+      },
+      "credit_third_party_clip": true,
+      "broll": {
+        "layout": "split_50_50_topo",
+        "insert_s": [
+          1.4,
+          3.0
+        ],
+        "rule": "substantivo_concreto_falado"
+      },
+      "captions": "L1_dinamica_minuscula",
+      "status": "verificado"
+    },
+    "F2_selfie_educativo": {
+      "briefing_profile": "A+B",
+      "refs": [
+        "De4c6dLhr13",
+        "De2XKxmhtp7",
+        "DeuI4yEBW5E"
+      ],
+      "duration_s": [
+        84,
+        95
+      ],
+      "cuts_per_10s": [
+        1.1,
+        3.0
+      ],
+      "shot_median_s": [
+        1.5,
+        4.1
+      ],
+      "jump_cut_punch_in": true,
+      "broll": {
+        "layout": "split_50_50_topo",
+        "insert_s": [
+          1.4,
+          3.0
+        ],
+        "rule": "substantivo_concreto_falado",
+        "types": [
+          "stock_mulher_madura_sintoma",
+          "render_medico_3d",
+          "detalhe_objeto"
+        ],
+        "split_seam": {
+          "feather_px": 70,
+          "mask": "linear-gradient(to bottom, #000 925px, transparent 995px) no painel/B-roll de 1000 px",
+          "entries_exits": "corte seco",
+          "status": "observado_1x",
+          "evidence": [
+            "FB-20261030-02",
+            "FB-20261030-04"
+          ]
+        }
+      },
+      "captions": "L1_dinamica_minuscula",
+      "status": "verificado"
+    },
+    "F3_bancada": {
+      "briefing_profile": "A",
+      "refs": [
+        "De11gnBhWWW",
+        "Dez45wmBi68",
+        "DezSfkyhP5X"
+      ],
+      "duration_s": [
+        70,
+        127
+      ],
+      "cuts_per_10s": [
+        0.4,
+        1.1
+      ],
+      "single_long_take": true,
+      "longest_take_s": 97,
+      "broll_in_body": false,
+      "outro": {
+        "reused_clip": true,
+        "length_s": [
+          8,
+          16
+        ],
+        "texts": [
+          "TERÇA 19H30",
+          "19H30 AO VIVO",
+          "não entre nessa estatística."
+        ]
+      },
+      "captions": "L2_bancada",
+      "status": "verificado"
+    },
+    "F4_depoimentos": {
+      "briefing_profile": "C",
+      "refs": [
+        "DewxCs1hNhA",
+        "local:Depoimento - Kit's.mp4"
+      ],
+      "duration_s": [
+        120,
+        133
+      ],
+      "cuts_per_10s": [
+        1.8,
+        2.6
+      ],
+      "shot_median_s": [
+        2.4,
+        3.6
+      ],
+      "broll_in_body": false,
+      "raw_ugc": true,
+      "presenter_cta_tail_s": 28,
+      "captions": "L1_dinamica_minuscula",
+      "loudness_export_lufs": -23.0,
+      "status": "verificado"
+    },
+    "F5_lancamento": {
+      "briefing_profile": "B",
+      "refs": [
+        "DW316gjDsPG"
+      ],
+      "duration_s": 33,
+      "hard_cuts": 2,
+      "continuous_wide_shot": true,
+      "captions": "L3_karaoke",
+      "status": "observado_1x"
+    },
+    "D_institucional": {
+      "refs": [],
+      "status": "hipotese"
+    }
+  },
+  "audio": {
+    "voice_priority": true,
+    "music_bed": null,
+    "music_to_voice_db": null,
+    "sfx_usage": null,
+    "target_lufs": null,
+    "$comment": "Nada medido nos Reels (áudio do IG bloqueado para análise). Até calibrar: voz −14 LUFS integrado para Reels (default genérico de plataforma), trilha com ducking ≥ 12 dB abaixo da voz. Registrar como default no relatório de QA.",
+    "status": "nao_verificado"
+  },
+  "learned_preferences": {
+    "$comment": "Preenchido pelo menopausa-learning-system a partir de feedback-log.json. Cada item cita os IDs de feedback que o sustentam.",
+    "items": [
+      {
+        "rule": "NUNCA sobrepor legenda, ênfase ou caixa de CTA ao rosto da apresentadora (testa ao queixo). Posicionar por detecção de rosto e verificar sobreposição antes de entregar.",
+        "applies_to": "todos os formatos",
+        "strength": "absoluta (instrução explícita: 'de forma alguma')",
+        "evidence": [
+          "FB-20261026-01"
+        ]
+      },
+      {
+        "rule": "Legendas maiores que o v0.1: L1 ~84 px em 1080x1920; ênfase até 128 px (ajustada à largura útil de 960 px).",
+        "applies_to": "F1, F2, F4 (L1)",
+        "strength": "preferencia",
+        "evidence": [
+          "FB-20261026-01"
+        ]
+      },
+      {
+        "rule": "Na tela dividida, a emenda entre o B-roll/painel e a apresentadora é um degradê curto (~70 px centrado em y=960), não uma linha reta; entradas e saídas do B-roll continuam em corte seco (dissolve no tempo foi recusado).",
+        "applies_to": "F1, F2 (tela dividida)",
+        "strength": "preferencia",
+        "evidence": [
+          "FB-20261030-02",
+          "FB-20261030-04"
+        ]
+      }
+    ]
+  }
+}

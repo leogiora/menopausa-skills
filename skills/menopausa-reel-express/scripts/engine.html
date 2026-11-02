@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Menopausa Reel</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Poppins"; font-weight: 600; src: url("fonts/Poppins-SemiBold.ttf"); }
+  @font-face { font-family: "Montserrat"; font-weight: 800; src: url("fonts/Montserrat-ExtraBold.ttf"); }
+  @font-face { font-family: "Montserrat"; font-weight: 700; src: url("fonts/Montserrat-Bold.ttf"); }
+  :root { --plum: #602963; --deep: #2B0F2E; --lilac: #CFB5E2; --gold: #F7D88B; --red: #EA231E; --pill: #E83439; }
+  body { margin: 0; background: #000; }
+  #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+  #camwrap { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 0; }
+  #cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .broll { position: absolute; left: 0; top: 0; width: 1080px; height: 1000px; object-fit: cover; z-index: 1; }
+  .panel { position: absolute; left: 0; top: 0; width: 1080px; height: 1000px; overflow: hidden; z-index: 2;
+           font-family: "Montserrat"; font-weight: 800; color: #fff; }
+  /* soft seam (FB-20261030-04): the top half fades into the presenter over ~70 px around y=960 */
+  .broll, .panel { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 925px, transparent 995px);
+                   mask-image: linear-gradient(to bottom, #000 0, #000 925px, transparent 995px); }
+  .plum { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 25%, #7B3A80 0%, var(--plum) 42%, var(--deep) 100%); }
+  .lilacbg { position: absolute; inset: 0; background: linear-gradient(165deg, #F3E9F8 0%, var(--lilac) 100%); }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(43,15,46,.30) 0%, rgba(43,15,46,.55) 55%, rgba(43,15,46,.85) 100%); }
+  .shade-left { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(43,15,46,.88) 0%, rgba(43,15,46,.55) 60%, rgba(43,15,46,.35) 100%); }
+  .lower { position: absolute; left: 0; top: 1400px; width: 1080px; height: 300px; z-index: 3; font-family: "Montserrat"; font-weight: 800; color: #fff; }
+  #caps { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+  .cap { position: absolute; left: 30px; right: 30px; text-align: center; color: #fff; white-space: nowrap; opacity: 0;
+         text-shadow: 0 4px 16px rgba(0,0,0,.55), 0 2px 3px rgba(0,0,0,.65); }
+  .cap.L1 { font-family: "Poppins"; font-weight: 600; }
+  .cap.E { font-family: "Montserrat"; font-weight: 800; letter-spacing: 1px; }
+  .cap span { display: inline-block; margin: 0 .11em; }
+  .cap .kw { padding: 0 .16em; border-radius: .2em; }  /* karaoke: the spoken word sits on a pill */
+  .center { position: absolute; left: 0; right: 0; text-align: center; }
+  .box { display: inline-block; padding: 10px 34px 14px; border-radius: 18px; }
+  .o0 { opacity: 0; }
+
+  /* title */
+  .t-title { top: 150px; font-size: 176px; color: var(--gold); letter-spacing: 4px; text-shadow: 0 8px 30px rgba(0,0,0,.45); }
+  .t-title span { display: inline-block; }
+  .t-sub { top: 375px; font-family: "Poppins"; font-weight: 600; font-size: 42px; letter-spacing: 6px; }
+  .badge { position: absolute; top: 455px; width: 300px; text-align: center; }
+  .badge .ic { width: 190px; height: 190px; margin: 0 auto; border-radius: 50%; background: rgba(255,255,255,.95);
+               display: flex; align-items: center; justify-content: center; font-size: 104px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .badge .lb { margin-top: 18px; font-size: 46px; letter-spacing: 2px; }
+  /* chart */
+  .c-label { position: absolute; top: 70px; left: 90px; font-size: 40px; color: var(--lilac); letter-spacing: 3px; }
+  .c-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; }
+  .c-marker { position: absolute; top: 132px; left: 330px; width: 280px; text-align: center; }
+  .c-marker .box { background: var(--lilac); color: var(--deep); font-size: 36px; }
+  .c-end { position: absolute; top: 650px; left: 540px; width: 460px; text-align: right; font-size: 54px; color: #FF6B62; }
+  /* stack + stamp */
+  .stack { position: absolute; left: 0; right: 0; text-align: center; }
+  .stack .box { font-size: 70px; background: #fff; color: var(--plum); }
+  .stamp .box { font-size: 92px; color: #fff; border: 10px solid var(--red); background: var(--red); border-radius: 14px; }
+  /* typing */
+  .ty-bubble { position: absolute; left: 90px; top: 150px; width: 900px; min-height: 250px; box-sizing: border-box; padding: 48px 56px;
+               background: #fff; border-radius: 44px 44px 44px 10px; box-shadow: 0 18px 40px rgba(43,15,46,.18);
+               font-family: "Poppins"; font-weight: 600; font-size: 66px; color: var(--deep); }
+  .ty-bubble .ch { visibility: hidden; }
+  .ty-cursor { display: inline-block; width: 6px; height: 70px; background: var(--plum); vertical-align: -10px; margin-left: 6px; }
+  .ty-slot { position: absolute; left: 170px; top: 470px; width: 740px; height: 170px; box-sizing: border-box; border: 6px dashed var(--plum); border-radius: 30px; }
+  .ty-q { position: absolute; left: 0; right: 0; top: 10px; text-align: center; font-size: 120px; color: var(--plum); }
+  .ty-word { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font-family: "Poppins"; font-weight: 600; font-size: 64px; color: var(--plum); }
+  /* fridge */
+  .fr-glow { position: absolute; left: 140px; top: 40px; width: 800px; height: 800px; border-radius: 50%;
+             background: radial-gradient(circle, rgba(255,240,200,.55) 0%, rgba(255,240,200,0) 65%); }
+  .fr-body { position: absolute; left: 340px; top: 110px; width: 400px; height: 660px; border-radius: 36px; background: #E9E3EE; box-shadow: 0 24px 50px rgba(0,0,0,.45); }
+  .fr-in { position: absolute; inset: 18px; border-radius: 24px; background: radial-gradient(circle at 50% 30%, #FFF8E2 0%, #F2E3B6 100%); }
+  .shelf { position: absolute; left: 14px; right: 14px; height: 8px; border-radius: 4px; background: rgba(120,90,60,.25); }
+  .fr-door { position: absolute; left: 0; top: 0; width: 400px; height: 660px; border-radius: 36px; background: linear-gradient(135deg, #FFFFFF 0%, #ECE6F0 100%); transform-origin: 0% 50%; }
+  .fr-door .seam { position: absolute; left: 0; right: 0; top: 230px; height: 6px; background: rgba(43,15,46,.12); }
+  .fr-door .h1, .fr-door .h2 { position: absolute; right: 34px; width: 16px; border-radius: 8px; background: #B9AEC2; }
+  .fr-door .h1 { top: 90px; height: 110px; } .fr-door .h2 { top: 280px; height: 170px; }
+  .fr-dots { position: absolute; left: 760px; top: 70px; font-size: 90px; letter-spacing: 6px; }
+  .fr-q { position: absolute; left: 770px; top: 150px; font-size: 300px; color: var(--gold); text-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  /* counter + forget list */
+  .k-pre { top: 70px; font-family: "Poppins"; font-weight: 600; font-size: 44px; letter-spacing: 6px; }
+  .k-num { top: 120px; font-size: 230px; letter-spacing: 6px; text-shadow: 0 10px 34px rgba(0,0,0,.5); }
+  .forget { position: absolute; left: 90px; height: 108px; box-sizing: border-box; padding: 0 40px; border-radius: 26px;
+            background: rgba(255,255,255,.16); border: 2px solid rgba(255,255,255,.35); display: flex; align-items: center;
+            font-family: "Poppins"; font-weight: 600; font-size: 52px; color: #fff; }
+  /* toasts */
+  .ts-head { top: 64px; font-size: 44px; letter-spacing: 3px; }
+  .ts-head .dot { display: inline-block; width: 26px; height: 26px; border-radius: 50%; background: var(--pill); margin-right: 16px; vertical-align: 2px; }
+  .toast { position: absolute; left: 110px; top: 170px; width: 860px; height: 108px; box-sizing: border-box; padding: 0 28px; border-radius: 30px;
+           background: rgba(255,255,255,.96); box-shadow: 0 12px 30px rgba(0,0,0,.30); display: flex; align-items: center; opacity: 0; }
+  .toast .ti { width: 70px; height: 70px; border-radius: 18px; background: var(--plum); display: flex; align-items: center; justify-content: center; font-size: 40px; margin-right: 24px; }
+  .toast .tt { flex: 1; font-family: "Poppins"; font-weight: 600; color: var(--deep); font-size: 34px; line-height: 1.15; }
+  .toast .tt small { display: block; font-size: 28px; color: #7C6A82; }
+  .toast .tn { font-family: "Poppins"; font-weight: 600; font-size: 30px; color: #9A8AA0; }
+  .fly .toast { top: 0; }
+  .bigbox { top: 360px; z-index: 3; }
+  .bigbox .box { background: var(--plum); font-size: 112px; border: 6px solid #fff; box-shadow: 0 16px 40px rgba(0,0,0,.45); }
+  /* lower zone */
+  .pill .box { background: var(--pill); font-size: 50px; letter-spacing: 3px; padding: 12px 40px 14px; border-radius: 60px; }
+  .pill .dot { display: inline-block; width: 24px; height: 24px; border-radius: 50%; background: #fff; margin-right: 18px; vertical-align: 4px; }
+  .pill.alt .box { background: var(--plum); }
+  .cta-corre .box { background: var(--red); font-size: 130px; letter-spacing: 4px; }
+  .cta-btn .box { background: var(--red); font-size: 56px; padding: 26px 46px 30px; border-radius: 70px; box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+  .cta-arrow { font-size: 70px; }
+  .cta-tag .box { background: var(--plum); font-size: 38px; letter-spacing: 2px; padding: 10px 28px 12px; border-radius: 12px; }
+  /* floats (full-frame presenter) */
+  .float { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 6; font-family: "Montserrat"; font-weight: 800; color: #fff; }
+  .lensv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 4; }
+  .lens-ring { position: absolute; border-radius: 50%; box-sizing: border-box; border: 6px solid rgba(255,255,255,.95); overflow: hidden;
+               box-shadow: 0 0 40px 12px rgba(255,255,255,.40), 0 18px 40px rgba(0,0,0,.30); }
+  .lens-pic { position: absolute; inset: 0; border-radius: 50%; }
+  .fcard { position: absolute; z-index: 5; object-fit: cover; box-sizing: border-box; border: 8px solid #fff; border-radius: 34px;
+           box-shadow: 0 22px 50px rgba(43,15,46,.45); background: #fff; }
+  .chip, .bx { position: absolute; left: 0; right: 0; text-align: center; }
+  .chip .box { background: var(--plum); font-size: 44px; letter-spacing: 1px; padding: 10px 30px 12px; border-radius: 16px; box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+  .fw { position: absolute; left: 30px; right: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center; filter: drop-shadow(0 0 2px rgba(43,15,46,.95)) drop-shadow(0 0 6px rgba(43,15,46,.8)) drop-shadow(0 5px 12px rgba(43,15,46,.7)); }  /* readable over white clothes (IMG_4463) */
+  .fw-word { line-height: 1.08; padding: 0 12px; color: transparent; -webkit-background-clip: text; background-clip: text;             background-image: linear-gradient(180deg, #FFFFFF 0%, #F7DDFB 30%, #D891E3 66%, #A247B5 100%); }
+  .fw-pre, .fw-sub { color: var(--gold); line-height: 1.2; }
+  .bx .box { padding: 12px 36px 16px; border-radius: 18px; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+  .bx.s-red .box { background: var(--red); } .bx.s-plum .box { background: var(--plum); }
+  .bx.s-white .box { background: #fff; color: var(--plum); } .bx.s-gold .box { background: var(--gold); color: var(--deep); }
+  .st { position: absolute; left: 70px; width: 940px; box-sizing: border-box; padding: 26px 40px; border-radius: 36px; background: rgba(255,255,255,.97);
+        box-shadow: 0 20px 50px rgba(43,15,46,.4); display: flex; align-items: center; gap: 36px; color: var(--deep); }
+  .st-l { flex: 0 0 360px; text-align: center; }
+  .st-k { font-size: 28px; letter-spacing: 3px; color: var(--plum); }
+  .st-num { font-size: 116px; line-height: 1.05; color: var(--plum); }
+  .st-sub { font-family: "Poppins"; font-weight: 600; font-size: 32px; color: #6B5672; }
+  .st-r { flex: 1; display: flex; flex-direction: column; gap: 30px; }
+  .st-row .lb { font-size: 32px; margin-bottom: 10px; display: flex; justify-content: space-between; }
+  .st-row .tr { height: 30px; border-radius: 15px; background: #EEE4F2; overflow: hidden; }
+  .st-row .fi { width: 100%; height: 100%; border-radius: 15px; transform-origin: 0 50%; transform: scaleX(0); }
+  .st-row.up .fi { background: linear-gradient(90deg, #B455C9, var(--plum)); } .st-row.up .ar { color: #2E9E5B; }
+  .st-row.down .fi { background: linear-gradient(90deg, #FF8A80, var(--red)); } .st-row.down .ar { color: var(--red); }
+  .bf { position: absolute; left: 110px; width: 860px; box-sizing: border-box; border-radius: 34px; overflow: hidden; text-align: center;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        background: radial-gradient(120% 140% at 50% 0%, #2C2C2C 0%, #0B0B0B 70%); border: 4px solid var(--gold); box-shadow: 0 22px 55px rgba(0,0,0,.55); }
+  .bf-t { line-height: 1.05; color: transparent; -webkit-background-clip: text; background-clip: text;
+          background-image: linear-gradient(180deg, #FFF3C9 0%, var(--gold) 45%, #C9973F 100%); }
+  .bf-sub { margin-top: 14px; font-size: 40px; letter-spacing: 4px; color: #fff; }
+  .bf-shine { position: absolute; top: -50%; left: 0; width: 160px; height: 200%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent); transform: rotate(20deg); }
+  .tl { position: absolute; text-align: center; }
+  .tl .box { background: var(--plum); font-size: 38px; padding: 8px 24px 10px; border-radius: 14px; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+  .ck { position: absolute; left: 0; right: 0; top: 118px; display: flex; justify-content: center; gap: 16px; }
+  .ck-i { display: flex; align-items: center; height: 62px; padding: 0 24px 0 8px; border-radius: 31px; background: rgba(43,15,46,.72);
+          font-size: 36px; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+  .ck-n { width: 46px; height: 46px; border-radius: 50%; background: #fff; color: var(--plum); font-size: 30px; display: flex;
+          align-items: center; justify-content: center; margin-right: 14px; }
+  .ck-i.on { background: var(--plum); } .ck-i.on .ck-n { background: var(--gold); color: var(--deep); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="__TOTAL__">
+  <div id="camwrap">
+    <video id="cam" class="clip" src="assets/base.mp4" muted playsinline data-start="0" data-duration="__TOTAL__" data-track-index="0"></video>
+  </div>
+__BODY__
+  <div id="caps"></div>
+</div>
+
+<script>
+const DATA = __DATA__;
+const $ = (p, sel) => document.querySelector("#" + p + " " + sel);
+const $$ = (p, sel) => Array.from(document.querySelectorAll("#" + p + " " + sel));
+const pop = { duration: 0.35, ease: "back.out(2.2)" };
+const slam = (tl, el, t) => {  // stamp-like hit + short shake
+  tl.fromTo(el, { opacity: 0, scale: 2.4, rotation: -14 }, { opacity: 1, scale: 1, rotation: el.dataset.rot ? +el.dataset.rot : 0, duration: 0.16, ease: "power3.in" }, t - 0.04);
+  tl.fromTo(el.querySelector(".box") || el, { x: 0 }, { x: 9, duration: 0.04, repeat: 5, yoyo: true, ease: "none" }, t + 0.12);
+};
+const toastHTML = (c) => '<div class="ti">' + (c.icon || "🛒") + '</div><div class="tt">' + c.title + '<small>' + c.sub + '</small></div><div class="tn">agora</div>';
+
+const PANELS = {
+  title(tl, p, c) {
+    tl.fromTo($$(p.id, ".t-title span"), { opacity: 0, y: 60, rotationX: -70 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.4, stagger: 0.045, ease: "back.out(1.8)" }, Math.max(p.a, c.title_at - 0.05));
+    tl.fromTo($(p.id, ".t-title"), { scale: 1 }, { scale: 1.04, duration: p.b - p.a, ease: "none" }, p.a);
+    if (c.sub) tl.fromTo($(p.id, ".t-sub"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, c.sub.at);
+    (c.badges || []).forEach((b, i) => {
+      const el = $$(p.id, ".badge")[i];
+      tl.fromTo(el, { opacity: 0, scale: 0.4, y: 40 }, { opacity: 1, scale: 1, y: 0, ...pop }, b.at - 0.05);
+      if (b.pulse) tl.to(el.querySelector(".ic"), { scale: 1.16, duration: 0.1, repeat: 3, yoyo: true, ease: "power1.inOut" }, b.at + 0.32);
+    });
+  },
+  chart(tl, p, c) {
+    tl.fromTo($(p.id, ".c-label"), { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, p.a + 0.05);
+    tl.to($(p.id, ".c-pre"), { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, p.a + 0.15);
+    tl.fromTo($(p.id, ".c-mline"), { opacity: 0 }, { opacity: 1, duration: 0.25 }, c.marker.at - 0.1);
+    tl.fromTo($(p.id, ".c-marker"), { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, c.marker.at - 0.1);
+    tl.to($(p.id, ".c-post"), { strokeDashoffset: 0, duration: c.end.at - c.draw_from + 0.35, ease: "power2.in" }, c.draw_from - 0.2);
+    tl.fromTo($(p.id, ".c-dot"), { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)" }, c.end.at + 0.1);
+    tl.fromTo($(p.id, ".c-end"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, c.end.at);
+    if (c.then) {
+      tl.to($(p.id, ".c-graph"), { opacity: 0.12, scale: 0.92, duration: 0.35, ease: "power2.inOut" }, c.then.at - 0.15);
+      PANELS.stack(tl, p, c.then);
+    }
+  },
+  stack(tl, p, c) {
+    (c.items || []).forEach((it, i) => tl.fromTo($$(p.id, ".stack.item")[i], { opacity: 0, x: i % 2 ? 140 : -140 }, { opacity: 1, x: 0, duration: 0.32, ease: "power3.out" }, it.at - 0.05));
+    if (c.stamp) slam(tl, $(p.id, ".stamp"), c.stamp.at);
+  },
+  typing(tl, p, c) {
+    const host = $(p.id, ".ty-text");
+    const chars = [...c.text].map(ch => { const s = document.createElement("span"); s.className = "ch"; s.textContent = ch; host.appendChild(s); return s; });
+    tl.fromTo($(p.id, ".ty-bubble"), { opacity: 0, y: 40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, p.a + 0.02);
+    let t = c.at - 0.1;
+    chars.forEach((s, i) => { t += /[…,.]/.test(c.text[i - 1] || "") ? 0.35 : 0.055; tl.set(s, { visibility: "visible" }, t); });
+    tl.fromTo($(p.id, ".ty-cursor"), { opacity: 1 }, { opacity: 0, duration: 0.28, repeat: 13, yoyo: true, ease: "steps(1)" }, t + 0.1);
+    tl.fromTo($(p.id, ".ty-slot"), { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, c.slot - 0.05);
+    tl.to($(p.id, ".ty-q"), { rotation: 12, duration: 0.18, repeat: 5, yoyo: true, ease: "sine.inOut" }, c.slot + 0.3);
+    if (c.word) {
+      tl.to($(p.id, ".ty-q"), { opacity: 0, duration: 0.2 }, c.word.at - 0.1);
+      tl.fromTo($(p.id, ".ty-word"), { opacity: 0, filter: "blur(10px)", y: 30 }, { opacity: 0.85, filter: "blur(2px)", y: 0, duration: 0.35, ease: "power2.out" }, c.word.at - 0.1);
+      tl.to($(p.id, ".ty-word"), { x: 8, duration: 0.07, repeat: 5, yoyo: true, ease: "none" }, c.word.at + 0.3);
+      tl.to($(p.id, ".ty-word"), { opacity: 0, filter: "blur(22px)", y: -50, scale: 1.1, duration: 0.45, ease: "power2.in" }, c.word.out - 0.05);
+    }
+  },
+  fridge(tl, p, c) {
+    tl.fromTo($(p.id, ".fr-body"), { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, p.a + 0.02);
+    tl.fromTo($(p.id, ".fr-door"), { rotationY: 0, transformPerspective: 1800 }, { rotationY: -112, transformPerspective: 1800, duration: 0.7, ease: "power2.out" }, c.open - 0.02);
+    tl.fromTo($(p.id, ".fr-glow"), { opacity: 0 }, { opacity: 1, duration: 0.5 }, c.open + 0.1);
+    if (c.dots) { tl.fromTo($(p.id, ".fr-dots"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, c.dots); tl.to($(p.id, ".fr-dots"), { opacity: 0, duration: 0.15 }, c.q - 0.1); }
+    tl.fromTo($(p.id, ".fr-q"), { opacity: 0, scale: 0.3, rotation: -20 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.35, ease: "back.out(2.6)" }, c.q - 0.02);
+  },
+  counter(tl, p, c) {
+    const n = { v: c.from }, el = $(p.id, ".k-num");
+    tl.fromTo([$(p.id, ".k-pre"), el], { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, c.at - 0.05);
+    tl.fromTo(n, { v: c.from }, { v: c.to, duration: c.end - c.at + 0.15, ease: "power2.inOut", onUpdate: () => { el.textContent = Math.round(n.v); } }, c.at + 0.2);
+    tl.to(el, { color: "#F7D88B", duration: 0.2 }, c.end + 0.3);
+    if (c.items && c.items.length) {
+      tl.to([el, $(p.id, ".k-pre")], { scale: 0.6, y: -70, duration: 0.45, ease: "power3.inOut" }, c.items[0].at - 0.5);
+      c.items.forEach((it, i) => {
+        const f = $$(p.id, ".forget")[i];
+        tl.fromTo(f, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, it.at - 0.1);
+        if (c.forget !== false) tl.to(f, { opacity: 0.32, filter: "blur(7px)", duration: 0.8, ease: "power1.in" }, it.at + 0.55);
+      });
+    }
+  },
+  toasts(tl, p, c) {
+    if (c.head) {
+      tl.fromTo($(p.id, ".ts-head"), { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, p.a + 0.05);
+      tl.fromTo($(p.id, ".ts-head .dot"), { opacity: 1 }, { opacity: 0.2, duration: 0.35, repeat: Math.floor((p.b - p.a) / 0.7), yoyo: true }, p.a + 0.3);
+    }
+    const ts = c.times.map(() => { const d = document.createElement("div"); d.className = "toast"; d.innerHTML = toastHTML(c); document.getElementById(p.id).appendChild(d); return d; });
+    c.times.forEach((t, i) => {
+      tl.fromTo(ts[i], { opacity: 0, y: -50, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.8)" }, t - 0.05);
+      for (let j = 0; j < i; j++) tl.to(ts[j], { y: (i - j) * 122, duration: 0.3, ease: "power3.out" }, t - 0.05);
+    });
+  },
+  fly(tl, p, c) {
+    const host = document.getElementById(p.id), dxs = [-40, 50, -10, 60, -60, 20, -30, 40];
+    for (let i = 0; i < (c.count || 8); i++) {
+      const d = document.createElement("div"); d.className = "toast"; d.innerHTML = toastHTML(c); host.appendChild(d);
+      const t0 = p.a + 0.05 + i * 0.36, dx = dxs[i % dxs.length];
+      tl.fromTo(d, { opacity: 0, y: 700, x: dx, rotation: dx / 30 }, { opacity: 1, y: 330, duration: 0.25, ease: "none" }, t0);
+      tl.to(d, { y: -160, x: dx * 1.4, rotation: -dx / 25, duration: 0.9, ease: "power1.in" }, t0 + 0.25);
+    }
+    if (c.stamp) slam(tl, $(p.id, ".bigbox"), c.stamp.at);
+  },
+};
+
+const LOWER = {
+  live(tl, c) {
+    tl.fromTo("#live .pill:not(.alt)", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, c.at - 0.05);
+    tl.fromTo("#live .dot", { opacity: 1 }, { opacity: 0.2, duration: 0.2, repeat: 1, yoyo: true }, c.at + 0.2);
+    if (c.switch) {
+      tl.to("#live .pill:not(.alt)", { opacity: 0, y: -20, duration: 0.15 }, c.switch);
+      tl.fromTo("#live .pill.alt", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, c.switch + 0.05);
+    }
+  },
+  cta(tl, c) {
+    if (c.corre) { slam(tl, document.querySelector("#cta .cta-corre"), c.corre); tl.to("#cta .cta-corre", { opacity: 0, scale: 0.8, duration: 0.15 }, c.button.at - 0.2); }
+    tl.fromTo("#cta .cta-btn", { opacity: 0, y: 40, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, c.button.at - 0.1);
+    tl.fromTo("#cta .cta-btn .box", { scale: 1 }, { scale: 1.05, duration: 0.4, repeat: 5, yoyo: true, ease: "sine.inOut" }, c.button.at + 0.3);
+    tl.fromTo("#cta .cta-arrow", { opacity: 0, y: -10 }, { opacity: 1, y: 14, duration: 0.35, repeat: 5, yoyo: true, ease: "sine.inOut" }, c.button.at + 0.1);
+    if (c.tag) {
+      tl.to("#cta .cta-arrow", { opacity: 0, duration: 0.12 }, c.tag.at - 0.1);
+      tl.fromTo("#cta .cta-tag", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, c.tag.at);
+    }
+  },
+  end(tl, c) {
+    tl.fromTo("#endcta .cta-btn", { opacity: 0, y: 40, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, c.at - 0.18);
+    tl.fromTo("#endcta .cta-arrow", { opacity: 0, y: -10 }, { opacity: 1, y: 14, duration: 0.3, repeat: 3, yoyo: true, ease: "sine.inOut" }, c.at);
+  },
+};
+
+const out = (tl, els, t) => tl.to(els.filter(Boolean), { opacity: 0, scale: 0.85, duration: 0.16, ease: "power2.in" }, t - 0.17);
+// keep an element alive between t0 and t1: back-and-forth `vars`, always an even number of half-cycles so it ends at rest
+const loop = (tl, el, vars, period, t0, t1) => {
+  const n = Math.floor((t1 - t0) / period); const k = n - (n % 2);
+  if (k >= 2) tl.to(el, { ...vars, duration: period, repeat: k - 1, yoyo: true, ease: "sine.inOut" }, t0);
+};
+const FLOATS = {
+  lens(tl, f, c) {
+    const v = document.getElementById(f.id + "-v"), ring = $(f.id, ".lens-ring"), pic = $(f.id, ".lens-pic");
+    const cp = (r) => "circle(" + r + "px at " + c.cx + "px " + c.cy + "px)";
+    if (v) tl.fromTo(v, { clipPath: cp(0) }, { clipPath: cp(c.r / c.z), duration: 0.32, ease: "back.out(1.8)" }, c.at - 0.04);
+    tl.fromTo(ring, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.8)" }, c.at - 0.04);
+    // photo locked onto the presenter's own feature, frame by frame (track from compose.feature_track)
+    if (c.track) c.track.forEach(([t, x, y]) => tl.set(ring, { x: x - c.cx, y: y - c.cy }, t));
+    if (pic) tl.fromTo(pic, { scale: 1.3 }, { scale: 1.0, duration: f.b - c.at, ease: "power1.out" }, c.at - 0.04);
+    if (v) tl.to(v, { clipPath: cp(0), duration: 0.16, ease: "power2.in" }, f.b - 0.17);
+    tl.to(ring, { opacity: 0, scale: 0, duration: 0.16, ease: "power2.in" }, f.b - 0.17);
+  },
+  word(tl, f, c) {
+    const w = $(f.id, ".fw-word");
+    if (c.pre) tl.fromTo($(f.id, ".fw-pre"), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.26, ease: "power3.out" }, c.pre.at - 0.04);
+    tl.fromTo(w, { opacity: 0, scale: 0.4, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "back.out(2)" }, c.at - 0.04);
+    tl.fromTo(w, { y: 0 }, { y: -12, duration: Math.max(0.3, f.b - c.at - 0.5), ease: "sine.inOut" }, c.at + 0.3);
+    if (c.sub) tl.fromTo($(f.id, ".fw-sub"), { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, c.sub.at - 0.04);
+    out(tl, [$(f.id, ".fw")], f.b);
+  },
+  card(tl, f, c) {
+    const v = document.getElementById(f.id + "-v"), chip = $(f.id, ".chip");
+    tl.fromTo(v, { opacity: 0, scale: 0.55, rotation: -9, y: 70 }, { opacity: 1, scale: 1, rotation: c.rot, y: 0, duration: 0.38, ease: "back.out(1.7)" }, f.a);
+    tl.to(v, { y: -12, duration: Math.max(0.3, f.b - f.a - 0.6), ease: "sine.inOut" }, f.a + 0.38);
+    if (chip) tl.fromTo(chip, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, ...pop }, c.chip.at - 0.04);
+    out(tl, [v, chip], f.b);
+  },
+  boxes(tl, f, c) {
+    const els = $$(f.id, ".bx");
+    els.forEach((el, i) => {
+      const it = c.items[i];
+      if (it.style === "red") slam(tl, el, it.at);
+      else tl.fromTo(el, { opacity: 0, x: i % 2 ? 180 : -180 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, it.at - 0.05);
+      // stays alive while up: soft pulse + small tilt, out of phase per box, never enough to blur the text
+      loop(tl, el, { scale: it.style === "red" ? 1.07 : 1.045 }, 0.5, it.at + 0.4 + i * 0.12, f.b - 0.2);
+      loop(tl, el.querySelector(".box"), { rotation: i % 2 ? -1.6 : 1.6 }, 0.7, it.at + 0.45, f.b - 0.2);
+    });
+    out(tl, els, f.b);
+  },
+  study(tl, f, c) {
+    const card = $(f.id, ".st"), num = $(f.id, ".st-num"), n = { v: c.count.from };
+    tl.fromTo(card, { opacity: 0, y: 60, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, f.a);
+    tl.fromTo(n, { v: c.count.from }, { v: c.count.to, duration: c.count.end - c.count.at + 0.2, ease: "power2.out",
+      onUpdate: () => { num.textContent = "+" + Math.round(n.v).toLocaleString("pt-BR"); } }, c.count.at);
+    tl.fromTo($(f.id, ".st-sub"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, c.sub.at - 0.04);
+    $$(f.id, ".st-row").forEach((row, i) => {
+      const r = c.bars[i], fi = row.querySelector(".fi");
+      tl.fromTo(row, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, r.at - 0.1);
+      if (r.dir === "up") tl.fromTo(fi, { scaleX: 0.25 }, { scaleX: 0.95, duration: 0.7, ease: "power2.out" }, r.at);
+      else tl.fromTo(fi, { scaleX: 0.9 }, { scaleX: 0.25, duration: 0.7, ease: "power2.out" }, r.at);
+    });
+    out(tl, [card], f.b);
+  },
+  bf(tl, f, c) {
+    const card = $(f.id, ".bf");
+    tl.fromTo(card, { opacity: 0, scale: 0.5, rotation: -7 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.4, ease: "back.out(1.8)" }, c.title_at - 0.06);
+    tl.fromTo($(f.id, ".bf-shine"), { x: -300 }, { x: 1000, duration: 0.8, ease: "power2.inOut",
+      repeat: Math.max(0, Math.floor((f.b - c.title_at - 1.2) / 1.4)), repeatDelay: 0.6 }, c.title_at + 0.3);
+    if (c.sub) tl.fromTo($(f.id, ".bf-sub"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, c.sub.at - 0.04);
+    tl.to(card, { y: -12, duration: Math.max(0.3, f.b - c.title_at - 0.6), ease: "sine.inOut" }, c.title_at + 0.4);
+    loop(tl, card, { scale: 1.04 }, 0.55, c.title_at + 0.45, f.b - 0.2);
+    loop(tl, card, { rotation: 1.2 }, 0.8, c.title_at + 0.45, f.b - 0.2);
+    out(tl, [card], f.b);
+  },
+  trio(tl, f, c) {
+    const vs = c.items.map((_, i) => document.getElementById(f.id + "-v" + i)), lbs = $$(f.id, ".tl");
+    c.items.forEach((it, i) => {
+      tl.fromTo(vs[i], { opacity: 0, y: 80, scale: 0.6, rotation: (1 - i) * 8 }, { opacity: 1, y: 0, scale: 1, rotation: (i - 1) * 4, duration: 0.32, ease: "back.out(1.8)" }, it.at - 0.04);
+      tl.fromTo(lbs[i], { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, ...pop }, it.at + 0.06);
+    });
+    out(tl, vs.concat(lbs), f.b);
+  },
+};
+
+function checklist(tl, c) {
+  const items = $$("ck", ".ck-i");
+  c.items.forEach((it, i) => {
+    tl.fromTo(items[i], { opacity: 0, y: -30, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, it.at - 0.04);
+    tl.set(items[i], { attr: { class: "ck-i on" } }, it.at - 0.04);
+    if (i) tl.set(items[i - 1], { attr: { class: "ck-i" } }, it.at - 0.04);
+  });
+  tl.to(items, { opacity: 0, y: -20, duration: 0.2, ease: "power2.in" }, c.to - 0.22);
+}
+
+function build() {
+  const tl = gsap.timeline({ paused: true });
+  // camera: presenter drops into the bottom half while a split panel is up (hard cut, approved)
+  tl.set("#camwrap", { y: 0 }, 0);
+  for (const g of DATA.groups) { tl.set("#camwrap", { y: 960 - g.cy }, g.a); tl.set("#camwrap", { y: 0 }, g.b); }
+  for (const p of DATA.panels) PANELS[p.type](tl, p, p.cfg);
+  for (const [k, c] of Object.entries(DATA.lower)) if (c) LOWER[k](tl, c);
+  for (const f of DATA.floats || []) FLOATS[f.type](tl, f, f.cfg);
+  if (DATA.checklist) checklist(tl, DATA.checklist);
+
+  // L1 captions: words pop on their own timestamps; emphasis lands as one block
+  const caps = document.getElementById("caps"), K = DATA.karaoke;  // K = pill colour: whole line up, spoken word highlighted
+  DATA.caps.forEach(c => {
+    const el = document.createElement("div");
+    el.className = "cap " + c.style;
+    Object.assign(el.style, { top: (c.y - c.h / 2) + "px", fontSize: c.size + "px", lineHeight: c.h + "px" });
+    if (c.style === "E") {
+      const sp = document.createElement("span"); sp.textContent = c.text; el.appendChild(sp);
+      if (K) Object.assign(sp.style, { background: K, padding: "0 .22em", borderRadius: ".18em" });
+      tl.fromTo(sp, { scale: 1.45, opacity: 0, filter: "blur(8px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, c.a);
+    } else if (K) {
+      const sps = c.words.map(w => { const sp = document.createElement("span"); sp.className = "kw"; sp.textContent = w.s; el.appendChild(sp); return sp; });
+      tl.fromTo(sps, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, c.a);
+      c.words.forEach((w, i) => {
+        const end = i + 1 < c.words.length ? c.words[i + 1].t : c.b;
+        tl.fromTo(sps[i], { backgroundColor: "rgba(0,0,0,0)", scale: 1 }, { backgroundColor: K, scale: 1.08, duration: 0.08 }, Math.max(c.a, w.t - 0.03));
+        if (end < c.b) tl.to(sps[i], { backgroundColor: "rgba(0,0,0,0)", scale: 1, duration: 0.08 }, end - 0.03);
+      });
+    } else {
+      c.words.forEach(w => {
+        const sp = document.createElement("span"); sp.textContent = w.s; el.appendChild(sp);
+        tl.fromTo(sp, { opacity: 0, y: 26, scale: 0.72 }, { opacity: 1, y: 0, scale: 1, duration: 0.18, ease: "back.out(2.2)" }, Math.max(c.a, w.t - 0.03));
+      });
+    }
+    caps.appendChild(el);
+    tl.set(el, { opacity: 1 }, c.a);
+    tl.set(el, { opacity: 0 }, c.b);
+  });
+  return tl;
+}
+
+document.fonts.ready.then(() => {
+  if (!document.fonts.check('600 84px "Poppins"') || !document.fonts.check('800 84px "Montserrat"')) throw new Error("fonts not loaded");
+  window.__timelines["main"] = build();
+});
+</script>
+</body>
+</html>

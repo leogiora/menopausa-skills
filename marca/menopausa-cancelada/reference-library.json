@@ -1,0 +1,192 @@
+{
+  "$comment": "Biblioteca de referências. approval: aprovado_equipe (nível 1) > export_original (2) > publicado_perfil_oficial (3). confidence: alta | media | baixa. Métricas de corte: diferença de quadros a cada 0,1 s em 360p (detecta cortes secos e entrada/saída de B-roll; pode perder punch-ins sutis). Áudio do Instagram NÃO analisado (bloqueio de origem cruzada).",
+  "version": "0.1",
+  "updated": "2026-10-26",
+  "method": {
+    "instagram": "Página pública sem login; quadros lidos via canvas no navegador; sem download de arquivos.",
+    "local": "ffmpeg scene>0.3, silencedetect −35 dB/0,2 s, ebur128; faster-whisper small (pt) para transcrição."
+  },
+  "references": [
+    {
+      "id": "De7HKbhhZc1", "url": "https://www.instagram.com/menopausa.cancelada/reel/De7HKbhhZc1/",
+      "date": "2026-10-25", "duration_s": 67.4, "format": "F1_react_split", "type": "organico_educativo+cta_live",
+      "approval": "publicado_perfil_oficial", "priority": 3, "engagement": { "likes": 1569, "comments": 362 },
+      "headline": "SAIU DO MERCADO SEM PAGAR, SEM AS COMPRAS E SEM O CELULAR. SÓ A MENOPAUSA FOI JUNTO.", "cta_keyword": "AULA",
+      "timecodes": {
+        "0.0-36.6": "react: clipe viral de supermercado em cima + apresentadora embaixo; caixa de título branca; fala em amarelo",
+        "36.6": "corte para apresentadora em tela cheia",
+        "41-47": "B-roll dividido: celular na mesa 'ESQUECE O CELULAR', mulher pensativa 'ESQUECE TUDO'",
+        "55": "'27 DE OUTUBRO' branco bold maiúsculo",
+        "62.6": "caixa vermelha '19:30 DA NOITE'",
+        "65-67": "caixa roxa '\"AULA\"' + 'COMENTE AGORA MESMO'"
+      },
+      "cuts_detected_s": [36.6, 40.9, 42.1, 43.3, 46.8, 50.6, 54.9, 58.3, 62.5],
+      "elements": ["split_screen", "clipe_terceiro_com_credito", "title_box", "L1", "cta_red_box", "cta_purple_box"],
+      "evidence": ["evidence/instagram/De7HKbhhZc1_sheet.jpg", "evidence/instagram/De7HKbhhZc1_zoom.jpg"],
+      "confidence": "alta",
+      "notes": "Melhor exemplo do F1. Gancho de humor de identificação → mecanismo → CTA."
+    },
+    {
+      "id": "De5EPSlhHNe", "url": "https://www.instagram.com/menopausa.cancelada/reel/De5EPSlhHNe/",
+      "date": "2026-10-24", "duration_s": 70.4, "format": "F1_react_split", "type": "organico_educativo+cta_live",
+      "approval": "publicado_perfil_oficial", "priority": 3, "engagement": { "likes": 62, "comments": 40 },
+      "headline": "SE VOCÊ RIU, É PORQUE JÁ FEZ MUITO ISSO EM CASA.", "cta_keyword": "AULA",
+      "timecodes": {
+        "0-37": "esquete de esquecimento em casa em cima + apresentadora reagindo embaixo",
+        "41.8-58": "B-roll dividido de 1,4–3 s: tomada 'tirar da tomada', mulher com mão na testa, idosa",
+        "66": "caixa vermelha '19:30 DA NOITE'", "70": "caixa roxa 'AULA'"
+      },
+      "cuts_detected_s": [5.65, 19.95, 24.55, 30.95, 33.95, 36.55, 41.85, 43.35, 45.75, 47.15, 49.95, 53.75, 55.35, 58.05],
+      "metrics": { "cuts_per_10s": 1.99, "shot_median_s": 3.0, "shot_min_s": 1.4, "shot_max_s": 14.3 },
+      "elements": ["split_screen", "broll_literal", "L1", "cta_red_box", "cta_purple_box"],
+      "evidence": ["evidence/instagram/De5EPSlhHNe_sheet.jpg", "evidence/instagram/De5EPSlhHNe.json"],
+      "confidence": "alta", "notes": "Confirma o F1 como template repetido (mesma estrutura do De7HKbhhZc1)."
+    },
+    {
+      "id": "De4c6dLhr13", "url": "https://www.instagram.com/menopausa.cancelada/reel/De4c6dLhr13/",
+      "date": "2026-10-24", "duration_s": 84.3, "format": "F2_selfie_educativo", "type": "organico_educativo+cta_live",
+      "approval": "publicado_perfil_oficial", "priority": 3, "engagement": { "likes": 90, "comments": 29 },
+      "headline": "O NOME NA PONTA DA LÍNGUA QUE NÃO SAI? É UMA GORDURA QUE O SEU CORPO PAROU DE FABRICAR.", "cta_keyword": "ÔMEGA",
+      "timecodes": {
+        "0.3": "abre com B-roll dividido (idosa esquecida)", "5.2-10.1": "renders 3D: cérebro, neurônios 'mielina'",
+        "24.9": "alimentos (ovos/peixe)", "29.8": "punch-in + ênfase 'DHA' maiúscula", "64.3": "render de molécula"
+      },
+      "cuts_detected_s": [3.9, 7.1, 12.4, 14.3, 21.4, 23.2, 26.7, 34.9, 35.5, 36.0, 37.0, 39.8, 43.8, 55.2, 60.5, 63.7, 66.0, 67.2],
+      "metrics": { "cuts_per_10s": 2.13, "shot_median_s": 3.2, "shot_min_s": 0.5, "shot_max_s": 17.1 },
+      "elements": ["split_screen", "render_medico_3d", "jump_cut_punch_in", "L1", "L1_emphasis"],
+      "evidence": ["evidence/instagram/De4c6dLhr13_sheet.jpg", "evidence/instagram/De4c6dLhr13.json"],
+      "confidence": "alta", "notes": "Explicação científica ilustrada com renders 3D."
+    },
+    {
+      "id": "De2XKxmhtp7", "url": "https://www.instagram.com/menopausa.cancelada/reel/De2XKxmhtp7/",
+      "date": "2026-10-23", "duration_s": 94.2, "format": "F2_selfie_educativo", "type": "organico_educativo+isca_pdf",
+      "approval": "publicado_perfil_oficial", "priority": 3, "engagement": { "likes": 3655, "comments": 4285 },
+      "headline": "RISCO DE INFARTO NA MENOPAUSA: O QUE A GORDURA ABDOMINAL E O CANSAÇO ESTÃO TENTANDO TE DIZER?", "cta_keyword": "CORAÇÃO",
+      "timecodes": {
+        "0.3-11.3": "gancho com B-roll noticioso em cima + caixa-pergunta branca + apresentadora embaixo",
+        "27.8": "B-roll com brilho vermelho de dor no peito", "33.3-44.3": "ênfases 'RESISTÊNCIA À INSULINA', 'CARBOIDRATO 🍞', 'SEGUNDO SINAL'",
+        "55.4": "'produção + energia'", "93.9": "caixa roxa 'CORAÇÃO' + 'COMENTE AGORA MESMO'"
+      },
+      "cuts_detected_s": [4.45, 8.55, 10.95, 13.95, 27.85, 30.05, 47.65, 51.35, 64.75, 67.75],
+      "metrics": { "cuts_per_10s": 1.06, "shot_median_s": 4.1, "shot_min_s": 2.2, "shot_max_s": 26.5 },
+      "elements": ["split_screen", "title_box", "L1", "L1_emphasis_emoji", "cta_purple_box", "produto_em_cena"],
+      "evidence": ["evidence/instagram/De2XKxmhtp7_sheet.jpg", "evidence/instagram/De2XKxmhtp7.json"],
+      "confidence": "alta", "notes": "Maior engajamento da amostra (sinal de desempenho, não de aprovação). CTA de isca digital (PDF) em vez de live."
+    },
+    {
+      "id": "DeuI4yEBW5E", "url": "https://www.instagram.com/menopausa.cancelada/reel/DeuI4yEBW5E/",
+      "date": "2026-10-20", "duration_s": 91.4, "format": "F2_selfie_educativo", "type": "organico_educativo+cta_live_hoje",
+      "approval": "publicado_perfil_oficial", "priority": 3, "engagement": { "likes": 249, "comments": 119 },
+      "headline": "10 POTES NA GAVETA, 3 CAUSAS NO CORPO. É POR ISSO QUE NADA RESOLVE.", "cta_keyword": "EU QUERO",
+      "timecodes": {
+        "5.6": "B-roll medidor de glicose 'pré-diabetes'", "27": "pote de colágeno na mão", "43": "render de órgãos vermelhos 'a inflamação'",
+        "70.6": "caixa vermelha '19:30 DA NOITE'", "75": "'EU QUERO' entrando em slide lateral",
+        "85.8-91.4": "cartela 3D: fundo fluido lilás, 'É HOJE / 20 DE OUTUBRO / 19:30' dourado extrudado, botão 'LIVE AO VIVO'"
+      },
+      "cuts_detected_s": [3.95, 4.95, 5.75, 6.85, 7.85, 8.85, 9.75, 11.85, 15.75, 28.25, 30.05, 32.05, 33.35, 34.55, 39.65, 41.05, 42.95, 44.45, 47.35, 48.95, 50.15, 51.25, 52.75, 58.25, 59.75, 60.85, 83.45],
+      "metrics": { "cuts_per_10s": 2.95, "shot_median_s": 1.5, "shot_min_s": 0.8, "shot_max_s": 22.6 },
+      "elements": ["split_screen", "broll_literal", "render_medico_3d", "L1", "cta_red_box", "slide_in", "endcard_3d"],
+      "evidence": ["evidence/instagram/DeuI4yEBW5E_sheet.jpg", "evidence/instagram/DeuI4yEBW5E_zoom.jpg", "evidence/instagram/DeuI4yEBW5E.json"],
+      "confidence": "alta", "notes": "Ritmo mais rápido da amostra. Única cartela 3D vista (perfil B)."
+    },
+    {
+      "id": "De11gnBhWWW", "url": "https://www.instagram.com/menopausa.cancelada/reel/De11gnBhWWW/",
+      "date": "2026-10-23", "duration_s": 70.3, "format": "F3_bancada", "type": "organico_educativo+cta_live",
+      "approval": "publicado_perfil_oficial", "priority": 3, "engagement": { "likes": 170, "comments": 11 },
+      "headline": "PEITO DE PERU TÁ NA MESMA CLASSE DE RISCO DE CÂNCER QUE O CIGARRO.", "cta_keyword": null,
+      "timecodes": { "0-38.2": "take único na bancada, legenda L2", "61.8-70.3": "outro reutilizado (blazer lilás) 'TERÇA 19H30', 'não entre'" },
+      "cuts_detected_s": [38.25, 38.85, 61.75, 62.05, 63.15, 64.85, 65.25, 68.35],
+      "metrics": { "cuts_per_10s": 1.14 },
+      "elements": ["bancada", "L2", "outro_reutilizado"],
+      "evidence": ["evidence/instagram/De11gnBhWWW_sheet.jpg", "evidence/instagram/De11gnBhWWW.json"],
+      "confidence": "alta", "notes": ""
+    },
+    {
+      "id": "Dez45wmBi68", "url": "https://www.instagram.com/menopausa.cancelada/reel/Dez45wmBi68/",
+      "date": "2026-10-22", "duration_s": 95.7, "format": "F3_bancada", "type": "organico_educativo+cta_live",
+      "approval": "publicado_perfil_oficial", "priority": 3, "engagement": { "likes": 209, "comments": 41 },
+      "headline": "O CÁLCIO QUE VOCÊ TOMA PRO OSSO PODE ESTAR PARANDO NA SUA ARTÉRIA.", "cta_keyword": null,
+      "timecodes": { "0-87.1": "take único sem cortes; 'VEIAS E ARTÉRIAS, TÁ?' em amarelo", "88-95.7": "outro: monitor ECG em cima + 'TERÇA 19H30', '19H30 AO VIVO' (pílula vermelha), 'não entre nessa estatística.'" },
+      "cuts_detected_s": [87.15, 88.45, 90.25, 93.75],
+      "metrics": { "cuts_per_10s": 0.42, "longest_take_s": 87.1 },
+      "elements": ["bancada", "L2", "outro_reutilizado", "cta_live_pill"],
+      "evidence": ["evidence/instagram/Dez45wmBi68_sheet.jpg", "evidence/instagram/Dez45wmBi68_zoom.jpg", "evidence/instagram/Dez45wmBi68.json"],
+      "confidence": "alta", "notes": "Melhor exemplo do F3 (take longo + outro)."
+    },
+    {
+      "id": "DezSfkyhP5X", "url": "https://www.instagram.com/menopausa.cancelada/reel/DezSfkyhP5X/",
+      "date": "2026-10-22", "duration_s": 127.0, "format": "F3_bancada", "type": "organico_educativo+cta_live",
+      "approval": "publicado_perfil_oficial", "priority": 3, "engagement": { "likes": 93, "comments": 10 },
+      "headline": "A CADA 12 MINUTOS, DUAS MULHERES MORREM DE INFARTO NO BRASIL.", "cta_keyword": null,
+      "timecodes": { "14.0-111.0": "take de 97 s sem corte", "111-127": "outro reutilizado" },
+      "cuts_detected_s": [5.05, 14.05, 111.05, 118.25, 119.05, 119.55, 121.45, 124.95],
+      "metrics": { "cuts_per_10s": 0.63, "longest_take_s": 97.0 },
+      "elements": ["bancada", "L2", "outro_reutilizado"],
+      "evidence": ["evidence/instagram/DezSfkyhP5X_sheet.jpg", "evidence/instagram/DezSfkyhP5X.json"],
+      "confidence": "alta", "notes": ""
+    },
+    {
+      "id": "DewxCs1hNhA", "url": "https://www.instagram.com/menopausa.cancelada/reel/DewxCs1hNhA/",
+      "date": "2026-10-21", "duration_s": 133.0, "format": "F4_depoimentos", "type": "depoimentos+oferta_kit",
+      "approval": "publicado_perfil_oficial", "priority": 3, "engagement": { "likes": 142, "comments": 25 },
+      "headline": "ELAS JÁ TOMARAM O KIT E OLHA O QUE ELAS ME MANDARAM", "cta_keyword": "link na bio",
+      "timecodes": { "0-105": "depoimentos UGC idênticos ao export local, com legenda L1", "105-133": "apresentadora na bancada com produtos: CTA do kit" },
+      "cuts_detected_s": [3.15, 4.35, 6.25, 8.15, 9.35, 15.45, 17.85, 21.65, 30.25, 34.75, 47.75, 53.85, 55.85, 57.65, 58.85, 64.25, 67.55, 69.35, 70.55, 74.85, 78.45, 80.85, 85.45, 86.95, 87.85, 89.25, 91.65, 95.15, 96.95, 99.45, 100.35, 104.55, 104.85, 131.75],
+      "metrics": { "cuts_per_10s": 2.56, "shot_median_s": 2.4 },
+      "elements": ["ugc_cru", "L1", "cta_apresentadora_final"],
+      "evidence": ["evidence/instagram/DewxCs1hNhA_sheet.jpg", "evidence/instagram/DewxCs1hNhA.json"],
+      "confidence": "alta", "notes": "Os cortes 6,25 / 9,35 / 17,85 / 21,65 / 30,25 / 55,85 / 57,65 s coincidem com o export local."
+    },
+    {
+      "id": "DW316gjDsPG", "url": "https://www.instagram.com/menopausa.cancelada/reel/DW316gjDsPG/",
+      "date": "2026-04-08", "duration_s": 33.1, "format": "F5_lancamento", "type": "promocional_lancamento",
+      "approval": "publicado_perfil_oficial", "priority": 3, "engagement": { "likes": 2391, "comments": 453 },
+      "headline": "O lançamento que muitas esperavam CHEGOU! — Shot da Libido", "cta_keyword": "link da bio",
+      "timecodes": { "0-33": "plano aberto contínuo, duas apresentadoras em set com painel de LED; legenda karaokê com palavra ativa em caixa ameixa" },
+      "cuts_detected_s": [17.8, 30.9],
+      "elements": ["duas_apresentadoras", "produto_em_cena", "L3"],
+      "evidence": ["evidence/instagram/DW316gjDsPG_sheet.jpg", "evidence/instagram/DW316gjDsPG_zoom.jpg"],
+      "confidence": "media", "notes": "Único exemplo de F5; de abril, pode ser linguagem anterior à atual."
+    },
+    {
+      "id": "DevZY-6AQQ9", "url": "https://www.instagram.com/menopausa.cancelada/reel/DevZY-6AQQ9/",
+      "date": "2026-10-20", "duration_s": 15655.6, "format": "live", "type": "live_gravada",
+      "approval": "publicado_perfil_oficial", "priority": null,
+      "headline": "Os 5 Anos que Decidem os PRÓXIMOS 30 DA SUA VIDA [estou ao vivo]",
+      "confidence": "n/a", "notes": "Live de 4h20. Não é referência de edição; possível fonte de cortes futuros."
+    },
+    {
+      "id": "De5QlJXhjPY", "url": "https://www.instagram.com/menopausa.cancelada/p/De5QlJXhjPY/",
+      "date": "2026-10-24", "format": "foto", "type": "mensagem_de_fe", "approval": "publicado_perfil_oficial", "priority": null,
+      "confidence": "n/a", "notes": "Post de imagem (não vídeo). Indica pilar de conteúdo de fé (destaque 'Jesus' no perfil)."
+    }
+  ],
+  "local_files": [
+    {
+      "id": "local:Depoimento - Kit's.mp4", "path": "C:/Users/leogi/Desktop/Depoimento - Kit's.mp4",
+      "duration_s": 120.6, "resolution": "1080x1920", "fps": 29.97, "format": "F4_depoimentos",
+      "approval": "export_original_provavel", "priority": 2,
+      "matches": "DewxCs1hNhA (0–105 s; tempos de corte idênticos)",
+      "metrics": { "cuts_per_10s": 1.82, "shot_median_s": 3.57, "loudness_lufs": -23.0, "lra_lu": 3.2, "true_peak_dbtp": -4.6, "silences_ge_0_2s": 0 },
+      "evidence": ["evidence/local/Depoimento-Kits_sheet.jpg", "evidence/local/Depoimento-Kits_metrics.json", "evidence/local/Depoimento-Kits_transcript.txt"],
+      "confidence": "alta", "notes": "Versão pré-legenda e sem o trecho final da apresentadora. Confirmar com a equipe se é o export oficial."
+    },
+    {
+      "id": "local:IMG_4338.MOV", "path": "C:/Users/leogi/Desktop/Post Meno 26.10 - Reels 1/IMG_4338.MOV",
+      "duration_s": 99.9, "resolution": "1080x1920", "fps": 30, "type": "material_bruto",
+      "approval": "nao_aplicavel", "priority": null,
+      "metrics": { "pauses_ge_0_2s": 33, "pause_median_s": 0.35, "pause_max_s": 4.13, "loudness_lufs": -18.5, "true_peak_dbtp": -0.1 },
+      "evidence": ["evidence/local/IMG_4338_sheet.jpg", "evidence/local/IMG_4338_metrics.json"],
+      "notes": "Selfie bruta da apresentadora em casa (provável material do próximo Reel). Não é referência de estilo. True peak −0,1 dBTP: risco de clip, normalizar na edição."
+    },
+    {
+      "id": "local:mapa-mundi_*", "path": "C:/Users/leogi/Desktop/Post Meno 26.10 - Reels 1/",
+      "type": "asset_de_projeto",
+      "notes": "Mapa-múndi com Brasil em destaque (PNG 1080x1080/1920 + zoom de 12 s em MP4). Asset do projeto atual, não referência."
+    },
+    {
+      "id": "local:snapinsta-1789062419024.mp4", "path": "C:/Users/leogi/Desktop/snapinsta-1789062419024.mp4",
+      "type": "descartado", "notes": "Tutorial de SFX de outro criador. Não é da marca."
+    }
+  ]
+}

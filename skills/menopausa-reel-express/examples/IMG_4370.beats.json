@@ -1,0 +1,51 @@
+{
+  "act2": "cut:12",
+  "music_a": "Study Time.WAV",
+  "music_b": "Hip-Hop Upbeat.WAV",
+  "emphasis": [
+    ["ômega 3", "ÔMEGA 3"], ["memória", "MEMÓRIA"], ["coração", "CORAÇÃO"], ["só perde", "SÓ PERDE"],
+    ["antes de você dormir", "ANTES DE DORMIR"], ["travou", "TRAVOU"], ["geladeira", "GELADEIRA"],
+    ["essa é boa né", "essa é boa, né? 😅"], ["não aconteceu hoje", "NÃO ACONTECEU HOJE"],
+    ["não começou hoje", "NÃO COMEÇOU HOJE"], ["não começou sozinho", "NÃO COMEÇOU SOZINHO"],
+    ["dez anos", "10 ANOS"], ["se agradecer", "SE AGRADECER"]
+  ],
+  "splits": [
+    {"id": "p1", "type": "title", "from": "cut:0", "to": "cut:2", "whoosh": true,
+     "broll": "yellow-gel-capsules-scattered-on-white-surface-2026-09-17-09-27-56-utc.mov",
+     "title": "ÔMEGA 3", "title_at": "ômega@5.2",
+     "sub": {"text": "FUNDAMENTAL PARA", "at": "memória@7.4-0.75"},
+     "badges": [{"icon": "🧠", "label": "MEMÓRIA", "at": "memória@7.4"},
+                {"icon": "❤️", "label": "CORAÇÃO", "at": "coração@9.0", "pulse": true}]},
+    {"id": "p2", "type": "chart", "from": "cut:2", "to": "cut:3",
+     "label": "ÔMEGA 3 NO SEU CORPO", "marker": {"text": "MENOPAUSA", "at": "menopausa@10.2"},
+     "draw_from": "corpo@11.6", "end": {"text": "SÓ PERDE ↓", "at": "perde@12.4"},
+     "then": {"at": "reposição@13.4",
+              "items": [{"text": "REPOSIÇÃO", "at": "reposição@13.4"}, {"text": "SUPLEMENTAÇÃO", "at": "suplementação@14.1"}],
+              "stamp": {"text": "OBRIGATÓRIA", "at": "obrigatória@15.7"}}},
+    {"id": "p3", "type": "typing", "from": "você@20.6-0.2", "to": "cut:6",
+     "text": "Me passa o… o… aquele…", "at": "travou@20.8", "slot": "palavra@23.3",
+     "word": {"text": "controle remoto", "at": "ponta@26.8", "out": "saiu@27.6"}},
+    {"id": "p4", "type": "fridge", "from": "cut:6", "to": "essa@32.9-0.08",
+     "open": "porta@29.2", "dots": "parado@30.25", "q": "buscar@32.2"},
+    {"id": "p5", "type": "counter", "from": "cut:9", "to": "cut:11",
+     "broll": "pensive-senior-woman-resting-chin-on-hand-indoors-2026-10-02-18-12-19-utc.mov", "broll_in": 1, "shade": "left",
+     "pre": "DAQUI A", "count_from": 2026, "count_to": 2036, "at": "daqui@40.6", "end": "anos@41.4",
+     "items": [{"icon": "👤", "text": "o nome das pessoas", "at": "nome@43.9"},
+               {"icon": "🎂", "text": "o aniversário dos filhos", "at": "aniversário@44.9"},
+               {"icon": "🧒", "text": "dos netos", "at": "netos@46.3"}]},
+    {"id": "p6", "type": "toasts", "from": "cut:12", "to": "cut:14", "whoosh": true,
+     "broll": "arranging-pill-bottles-in-a-basket-2026-09-30-11-44-34-utc.mp4",
+     "head": "PEDIDOS DE ÔMEGA 3", "title": "Novo pedido", "sub": "Ômega 3 · MenoFarma",
+     "times": ["live@53.7", "garantiu@54.3", "cheio@56.0", "pedido@56.3", "ômega@56.6"]},
+    {"id": "p8", "type": "fly", "from": "cut:15", "to": "cut:16",
+     "title": "Novo pedido", "sub": "Ômega 3 · MenoFarma", "count": 8, "whoosh_at": "voando@64.1",
+     "stamp": {"text": "AGORA MESMO", "at": "agora@65.6"}}
+  ],
+  "lower": {
+    "live": {"at": "live@1.2", "switch": "acabou@1.6", "until": "hoje@3.0-0.05"},
+    "cta": {"from": "cut:14", "to": "cut:15", "corre": "corre@58.1",
+            "button": {"text": "GARANTA O SEU ÔMEGA 3", "at": "link@58.7"},
+            "tag": {"text": "DESCONTO POR POUCO TEMPO", "at": "desconto@61.8-0.5"}},
+    "end": {"text": "LINK AQUI EMBAIXO", "at": "hoje@72.7"}
+  }
+}

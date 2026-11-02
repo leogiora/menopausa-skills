@@ -1,0 +1,256 @@
+{
+ "$comment": "Histórico de aprovações e correções. Mantido pelo menopausa-learning-system. Uma entrada por feedback. Promover a regra (editing-profile.json > learned_preferences) só com evidência suficiente: 2+ feedbacks convergentes OU 1 instrução explícita do tipo 'sempre/nunca/use como referência'.",
+ "version": "0.1",
+ "entries": [
+  {
+   "id": "FB-20261026-01",
+   "date": "2026-10-26",
+   "project": "Post Meno 26.10 - Reels 1",
+   "format": "F2_selfie_educativo",
+   "kind": "correcao",
+   "quote": "achei a legenda pequena e fica tapando o rosto dela [...] não tem que tapar rosto dela de forma alguma",
+   "area": "legenda",
+   "timecodes": [
+    "00:00-01:20 (todas as legendas L1 e caixas de CTA)"
+   ],
+   "diagnosis": "Prévia v1: L1 com 64 px na altura de 62% (y=1190), em cima do queixo/boca. Ênfase com 104 px. Na tela dividida, a legenda ficava na linha da divisão (y=960), encostando na testa. As caixas de CTA (y 1400-1635) passavam perto do queixo.",
+   "scope": "preferencia_recorrente",
+   "action": "L1 aumentada (84 px; ênfase até 128 px, ajustada à largura). Posição calculada por detecção de rosto (OpenCV) quadro a quadro, sempre abaixo do queixo e acima da área da interface do IG; na tela dividida, dentro da metade de cima (B-roll). Checagem automática de sobreposição texto×rosto antes de entregar.",
+   "profile_change": "captions.L1_dinamica_minuscula.position_y_fullframe: 0.62 → dinâmica abaixo do queixo (mín. 0.77); position_y_split: linha_da_divisao → base da metade superior; font_size_px: 64 → 84; learned_preferences += NUNCA texto sobre o rosto",
+   "promoted": true
+  },
+  {
+   "id": "FB-20261030-01",
+   "date": "2026-10-30",
+   "project": "C:\\Users\\leogi\\Videos\\pessoal\\img4370",
+   "format": "F2_selfie_educativo",
+   "kind": "aprovacao",
+   "quote": "Aprovado",
+   "area": "motion",
+   "timecodes": [
+    "00:00-01:14 (edição inteira)"
+   ],
+   "diagnosis": "Teste com foco em motion: 7 painéis em tela dividida presos à palavra falada (título ÔMEGA 3, gráfico de queda na menopausa, carimbo OBRIGATÓRIA, digitação que trava, geladeira, contador 2026→2036 com itens que borram, notificações de pedido), legenda L1 animada palavra a palavra, CTA CORRE!/GARANTA/DESCONTO/LINK. Trilha em 2 atos da pasta da equipe (Study Time → Hip-Hop Upbeat na virada para urgência), 17 SFX ElevenLabs presos a eventos visíveis, cama ~16 dB abaixo da voz, −14 LUFS.",
+   "scope": "a_confirmar",
+   "action": "nenhuma (aprovado sem ajustes)",
+   "profile_change": null,
+   "promoted": false
+  },
+  {
+   "id": "FB-20261030-02",
+   "date": "2026-10-30",
+   "project": "C:\\Users\\leogi\\Videos\\pessoal\\img4370",
+   "format": "F2_selfie_educativo",
+   "kind": "correcao",
+   "quote": "preciso que tenha um dissolve essa partezinha quando ter broll na tela",
+   "area": "motion",
+   "timecodes": [
+    "todas as janelas de tela dividida"
+   ],
+   "diagnosis": "Na tela dividida, a borda entre o B-roll/painel (metade de cima) e a apresentadora (metade de baixo) era uma linha reta dura em y=960.",
+   "scope": "preferencia_recorrente",
+   "action": "Painel/B-roll com 1000 px de altura e máscara em degradê de 870 px a 1000 px, fundindo na imagem da apresentadora. Entradas e saídas continuam em corte seco (um dissolve no tempo foi testado e recusado).",
+   "profile_change": "formats.F2_selfie_educativo.broll.layout: split_50_50_topo com emenda suave (degradê ~130 px) — a confirmar em outro vídeo",
+   "promoted": false
+  },
+  {
+   "id": "FB-20261030-03",
+   "date": "2026-10-30",
+   "project": "C:\\Users\\leogi\\Videos\\pessoal\\img4370",
+   "format": "F2_selfie_educativo",
+   "kind": "aprovacao",
+   "quote": "Aprovado",
+   "area": "motion",
+   "timecodes": [
+    "00:00-01:14"
+   ],
+   "diagnosis": "Versão final aprovada: tela dividida com emenda em degradê (870→1000 px) entre o B-roll/painel e a apresentadora, entradas e saídas em corte seco, voz ressincronizada (+33 ms constante = imagem).",
+   "scope": "preferencia_recorrente",
+   "action": "nenhuma",
+   "profile_change": null,
+   "promoted": false
+  },
+  {
+   "id": "FB-20261030-04",
+   "date": "2026-10-30",
+   "project": "C:\\Users\\leogi\\Videos\\pessoal\\img4370",
+   "format": "F2_selfie_educativo",
+   "kind": "correcao",
+   "quote": "diminuir um pouco a emenda do degrade, achei ela um pouco grande, mas isso é para os próximos",
+   "area": "motion",
+   "timecodes": [
+    "todas as janelas de tela dividida"
+   ],
+   "diagnosis": "Degradê da emenda com 130 px (870→1000 px) ficou largo demais.",
+   "scope": "preferencia_recorrente",
+   "action": "Template ajustado para 70 px (925→995 px), valendo para os próximos vídeos. O IMG_4370 aprovado fica como está.",
+   "profile_change": "formats.F2_selfie_educativo.broll.split_seam_feather_px: 130 → 70 (925→995 px em 1080x1920)",
+   "promoted": true
+  },
+  {
+   "id": "FB-20261030-05",
+   "date": "2026-10-30",
+   "project": "C:\\Users\\leogi\\Videos\\pessoal\\img4402",
+   "format": "F2_selfie_educativo (bancada com produtos na mesa)",
+   "kind": "referencia_prioritaria",
+   "quote": "preciso editar ele exatamente como essas referencias: instagram.com/reel/DeA2TqVtXDs e instagram.com/reel/DZ6uW5fBWkw",
+   "area": "motion",
+   "timecodes": [
+    "00:00-01:27"
+   ],
+   "diagnosis": "Refs de terceiros (karencastronutricion, nutriologacandy): apresentadora sempre em tela cheia, sem tela dividida; cards de imagem flutuando; palavra-chave grande em degradê rosa/lilás com linha amarela; checklist numerado fixo no topo; lupa no olho no gancho; legenda pequena no peito.",
+   "scope": "a_confirmar",
+   "action": "Novo layout 'floats' no reel-express (lens, word, card, boxes, study, bf, trio, checklist), mantendo a legenda L1 aprovada e a regra de nada escrito sobre o rosto.",
+   "profile_change": null,
+   "promoted": false
+  },
+  {
+   "id": "FB-20261030-06",
+   "date": "2026-10-30",
+   "project": "C:\\Users\\leogi\\Videos\\pessoal\\img4402",
+   "format": "F2_selfie_educativo (layout flutuante)",
+   "kind": "aprovacao",
+   "quote": "o restante aprovado",
+   "area": "motion",
+   "timecodes": [
+    "00:06-01:27"
+   ],
+   "diagnosis": "Layout flutuante aprovado: palavras grandes em degradê lilás + dourado, cards de vídeo com etiqueta, checklist numerado no topo, card de estudo, card Black Friday, trio pele/cabelo/unha, caixas de CTA (NÃO COMPRE / EU QUERO), botão CLIQUE AQUI, trilha Study Time → Hip-Hop Upbeat no 'conselho de amiga', 40 SFX, −14 LUFS.",
+   "scope": "a_confirmar",
+   "action": "nenhuma",
+   "profile_change": null,
+   "promoted": false
+  },
+  {
+   "id": "FB-20261030-07",
+   "date": "2026-10-30",
+   "project": "C:\\Users\\leogi\\Videos\\pessoal\\img4402",
+   "format": "F2_selfie_educativo (layout flutuante)",
+   "kind": "correcao",
+   "quote": "coloque essas fotos na hora da foto",
+   "area": "motion",
+   "timecodes": [
+    "00:00-00:06 (lupa olhos/testa/boca)"
+   ],
+   "diagnosis": "A lupa ampliava o próprio rosto da Gio. O usuário mandou 3 fotos close de pele envelhecida (olho com rugas, testa com linhas, boca com rugas) para entrarem no círculo.",
+   "scope": "a_confirmar",
+   "action": "Campo 'img' no float lens: a foto ocupa o círculo (r 230 px) sobre o traço falado.",
+   "profile_change": null,
+   "promoted": false
+  },
+  {
+   "id": "FB-20261030-08",
+   "date": "2026-10-30",
+   "project": "C:\\Users\\leogi\\Videos\\pessoal\\img4402",
+   "format": "F2_selfie_educativo (layout flutuante)",
+   "kind": "correcao",
+   "quote": "preciso que elas estejam um pouquinho mais em movimento para dar destaque, pois elas são mais importantes [...] a pessoa precisa olhar, mesmo tendo um movimentinho",
+   "area": "motion",
+   "timecodes": [
+    "01:02-01:07 (NÃO COMPRE / NENHUM SUPLEMENTO / ATÉ TERÇA, 03/11)",
+    "01:07-01:14 (card BLACK FRIDAY)"
+   ],
+   "diagnosis": "Caixas de CTA e card Black Friday entravam e ficavam paradas; são as mensagens mais importantes e pediam destaque contínuo sem perder a leitura.",
+   "scope": "preferencia_recorrente",
+   "action": "Enquanto estão na tela: pulso suave (escala 1,045; vermelho 1,07; período 0,5 s, defasado por caixa) + inclinação ±1,6°; card BF com pulso 1,04, inclinação 1,2° e brilho passando a cada 1,4 s.",
+   "profile_change": null,
+   "promoted": false
+  },
+  {
+   "id": "FB-20261030-09",
+   "date": "2026-10-30",
+   "project": "C:\\Users\\leogi\\Videos\\pessoal\\img4402",
+   "format": "F2_selfie_educativo (layout flutuante)",
+   "kind": "correcao",
+   "quote": "o olho precisa estar mais encaixado no olho, a testa mais encaixada na testa, e a boca mais encaixada na parte da boca [...] como a referência",
+   "area": "motion",
+   "timecodes": [
+    "00:00-00:06"
+   ],
+   "diagnosis": "A lupa usava uma posição média do rosto (caixa Haar), fora do traço e parada enquanto a Gio se mexia.",
+   "scope": "preferencia_recorrente",
+   "action": "Pontos do rosto YuNet quadro a quadro; círculo preso ao olho (1,9×d), à testa (1,8×d, sobrancelhas da foto sobre as dela) e à boca (2×largura), suavizado em 5 quadros; foto com zoom 1,3→1 dentro do círculo.",
+   "profile_change": null,
+   "promoted": false
+  },
+  {
+   "id": "FB-20261030-10",
+   "date": "2026-10-30",
+   "project": "C:\\Users\\leogi\\Videos\\pessoal\\img4402",
+   "format": "F2_selfie_educativo (layout flutuante)",
+   "kind": "aprovacao",
+   "quote": "Aprovado",
+   "area": "motion",
+   "timecodes": [
+    "00:00-01:27 (edição inteira, v3)"
+   ],
+   "diagnosis": "Versão final aprovada: layout flutuante das refs DeA2TqVtXDs/DZ6uW5fBWkw, fotos de pele envelhecida presas ao olho/testa/boca por pontos do rosto quadro a quadro, caixas de CTA e card Black Friday com pulso e inclinação contínuos.",
+   "scope": "preferencia_recorrente",
+   "action": "nenhuma",
+   "profile_change": null,
+   "promoted": false
+  },
+  {
+   "id": "FB-20261031-01",
+   "date": "2026-10-31",
+   "video": "IMG_4421",
+   "kind": "correcao",
+   "quote": "no 4º motivo, ela fala 'quinto motivo' dnv, precisamos usar o eleven labs para mudar a voz dela e ela falar certo 'quarto'",
+   "note": "Exceção autorizada pelo usuário à regra da voz intocável: só a sílaba 'quin' virou 'quar' com a voz clonada 'Gio - Menopausa cancelada' (81oAtKqUa9v47Rb29Y1u), casada em duração, tom e volume; o resto é a voz original.",
+   "promoted": false
+  },
+  {
+   "id": "FB-20261031-02",
+   "date": "2026-10-31",
+   "video": "IMG_4421",
+   "kind": "correcao",
+   "quote": "e preciso que tire a parte de clique aqui",
+   "note": "Sem o botão CLIQUE AQUI no fim (lower.end removido). Mantido fora do IMG_4463.",
+   "promoted": false
+  },
+  {
+   "id": "FB-20261102-01",
+   "date": "2026-11-02",
+   "video": "IMG_4463",
+   "kind": "decisao",
+   "quote": "Use a cópia",
+   "note": "Memória da marca passa a ser Desktop\\Instalar Skill Menopausa\\marca\\menopausa-cancelada (a pasta Post Meno 26.10 - Reels 1 sumiu). Entradas FB-20261031-01/02 recriadas aqui.",
+   "promoted": false
+  },
+  {
+   "id": "FB-20261102-02",
+   "date": "2026-11-02",
+   "video": "IMG_4463",
+   "kind": "pedido",
+   "quote": "agora preciso de uma versão, sem a parte que ela fala 'então comenta...' pois vamos mandar em grupos de whatsapp, pode deixar o clique aqui / e deixar com até 80 mbs",
+   "note": "Versão WhatsApp: corta o CTA de comentário, termina com CLIQUE AQUI, arquivo ≤ 80 MB (1080p, 2 passadas a 6 Mbps).",
+   "promoted": false
+  },
+  {
+   "id": "FB-20261102-03",
+   "date": "2026-11-02",
+   "video": "IMG_4463",
+   "kind": "preferencia",
+   "quote": "preciso que as legendas seja dinamicas, estilo karaoke, fundinho amarelo / invés de amarelo, deixar roxinho 650070",
+   "note": "Legenda karaokê: frase inteira na tela, palavra falada num fundo #650070 (beats 'karaoke': '#650070'). SÓ nas versões de WhatsApp; Instagram segue com a legenda L1 palavra a palavra (usuário: 'Só no WhatsApp').",
+   "promoted": false
+  }
+ ],
+ "entry_schema": {
+  "id": "FB-AAAAMMDD-NN",
+  "date": "AAAA-MM-DD",
+  "project": "pasta do projeto",
+  "format": "F1_react_split | F2_selfie_educativo | F3_bancada | F4_depoimentos | F5_lancamento | D_institucional",
+  "kind": "aprovacao | correcao | referencia_prioritaria",
+  "quote": "palavras exatas do usuário",
+  "area": "ritmo | cortes | broll | motion | legenda | trilha | sfx | mixagem | narrativa | cor",
+  "timecodes": [
+   "mm:ss"
+  ],
+  "diagnosis": "o que exatamente estava errado ou certo (medido quando possível)",
+  "scope": "so_este_video | preferencia_recorrente | a_confirmar",
+  "action": "o que foi alterado na edição",
+  "profile_change": "caminho.no.json: antes → depois (ou null)",
+  "promoted": false
+ }
+}

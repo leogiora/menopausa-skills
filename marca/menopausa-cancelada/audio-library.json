@@ -1,0 +1,187 @@
+{
+  "$comment": "Registro de trilhas e SFX: licenciados (Envato), gerados (ElevenLabs) e aprovados. Nenhum item entra no render final sem license.status = 'licenciado' ou 'gerado_proprio'. Nunca registrar a música de um Reel de referência como utilizável só por ter sido identificada.",
+  "version": "0.1",
+  "updated": "2026-10-26",
+  "budget": {
+    "elevenlabs_sfx_max_generations_per_project": 10,
+    "require_approval_above_budget": true,
+    "$comment": "Limite configurável. Antes de passar dele, pedir autorização."
+  },
+  "music": [
+    {
+      "id": "study-time",
+      "kind": "music",
+      "source": "local",
+      "url_or_path": "C:\\Edição\\1. Menopausa Cancelada\\01. Assets\\Study Time.WAV",
+      "license": {
+        "status": "pendente",
+        "proof": "pasta de assets da equipe",
+        "project": "img4370"
+      },
+      "bpm": 83,
+      "energy": "baixa",
+      "mood": "calma, informativa",
+      "formats_ok": [
+        "F2_selfie_educativo"
+      ],
+      "approval": "aprovado",
+      "notes": "Ato 1 (explicação) do IMG_4370, aprovado em 2026-10-30."
+    },
+    {
+      "id": "hip-hop-upbeat",
+      "kind": "music",
+      "source": "local",
+      "url_or_path": "C:\\Edição\\1. Menopausa Cancelada\\01. Assets\\Hip-Hop Upbeat.WAV",
+      "license": {
+        "status": "pendente",
+        "proof": "pasta de assets da equipe",
+        "project": "img4370"
+      },
+      "bpm": 89,
+      "energy": "alta",
+      "mood": "urgência, CTA",
+      "formats_ok": [
+        "F2_selfie_educativo"
+      ],
+      "approval": "aprovado",
+      "notes": "Ato 2 (pedidos/CTA) do IMG_4370; final natural em ~91,5 s, alinhar ao último quadro. Aprovado em 2026-10-30."
+    }
+  ],
+  "sfx": [
+    {
+      "id": "pop",
+      "kind": "sfx",
+      "source": "elevenlabs",
+      "url_or_path": "C:\\Users\\leogi\\Videos\\pessoal\\img4370\\edit\\sfx\\pop.mp3",
+      "license": {
+        "status": "gerado_proprio",
+        "proof": "ElevenLabs flow pjwyNn1wmX3YaNnF0rqa (IMG_4370 SFX)",
+        "project": "img4370"
+      },
+      "approval": "aprovado"
+    },
+    {
+      "id": "whoosh",
+      "kind": "sfx",
+      "source": "elevenlabs",
+      "url_or_path": "C:\\Users\\leogi\\Videos\\pessoal\\img4370\\edit\\sfx\\whoosh.mp3",
+      "license": {
+        "status": "gerado_proprio",
+        "proof": "ElevenLabs flow pjwyNn1wmX3YaNnF0rqa (IMG_4370 SFX)",
+        "project": "img4370"
+      },
+      "approval": "aprovado"
+    },
+    {
+      "id": "heartbeat",
+      "kind": "sfx",
+      "source": "elevenlabs",
+      "url_or_path": "C:\\Users\\leogi\\Videos\\pessoal\\img4370\\edit\\sfx\\heartbeat.mp3",
+      "license": {
+        "status": "gerado_proprio",
+        "proof": "ElevenLabs flow pjwyNn1wmX3YaNnF0rqa (IMG_4370 SFX)",
+        "project": "img4370"
+      },
+      "approval": "aprovado"
+    },
+    {
+      "id": "stamp",
+      "kind": "sfx",
+      "source": "elevenlabs",
+      "url_or_path": "C:\\Users\\leogi\\Videos\\pessoal\\img4370\\edit\\sfx\\stamp.mp3",
+      "license": {
+        "status": "gerado_proprio",
+        "proof": "ElevenLabs flow pjwyNn1wmX3YaNnF0rqa (IMG_4370 SFX)",
+        "project": "img4370"
+      },
+      "approval": "aprovado"
+    },
+    {
+      "id": "typing",
+      "kind": "sfx",
+      "source": "elevenlabs",
+      "url_or_path": "C:\\Users\\leogi\\Videos\\pessoal\\img4370\\edit\\sfx\\typing.mp3",
+      "license": {
+        "status": "gerado_proprio",
+        "proof": "ElevenLabs flow pjwyNn1wmX3YaNnF0rqa (IMG_4370 SFX)",
+        "project": "img4370"
+      },
+      "approval": "aprovado"
+    },
+    {
+      "id": "fridge",
+      "kind": "sfx",
+      "source": "elevenlabs",
+      "url_or_path": "C:\\Users\\leogi\\Videos\\pessoal\\img4370\\edit\\sfx\\fridge.mp3",
+      "license": {
+        "status": "gerado_proprio",
+        "proof": "ElevenLabs flow pjwyNn1wmX3YaNnF0rqa (IMG_4370 SFX)",
+        "project": "img4370"
+      },
+      "approval": "aprovado"
+    },
+    {
+      "id": "ticks",
+      "kind": "sfx",
+      "source": "elevenlabs",
+      "url_or_path": "C:\\Users\\leogi\\Videos\\pessoal\\img4370\\edit\\sfx\\ticks.mp3",
+      "license": {
+        "status": "gerado_proprio",
+        "proof": "ElevenLabs flow pjwyNn1wmX3YaNnF0rqa (IMG_4370 SFX)",
+        "project": "img4370"
+      },
+      "approval": "aprovado"
+    },
+    {
+      "id": "ding",
+      "kind": "sfx",
+      "source": "elevenlabs",
+      "url_or_path": "C:\\Users\\leogi\\Videos\\pessoal\\img4370\\edit\\sfx\\ding.mp3",
+      "license": {
+        "status": "gerado_proprio",
+        "proof": "ElevenLabs flow pjwyNn1wmX3YaNnF0rqa (IMG_4370 SFX)",
+        "project": "img4370"
+      },
+      "approval": "aprovado"
+    },
+    {
+      "id": "riser",
+      "kind": "sfx",
+      "source": "elevenlabs",
+      "url_or_path": "C:\\Users\\leogi\\Videos\\pessoal\\img4370\\edit\\sfx\\riser.mp3",
+      "license": {
+        "status": "gerado_proprio",
+        "proof": "ElevenLabs flow pjwyNn1wmX3YaNnF0rqa (IMG_4370 SFX)",
+        "project": "img4370"
+      },
+      "approval": "aprovado"
+    }
+  ],
+  "generated_cache": [],
+  "item_schema": {
+    "id": "slug",
+    "kind": "music | sfx",
+    "source": "envato | elevenlabs | local",
+    "url_or_path": "link Envato ou caminho do arquivo",
+    "license": {
+      "status": "licenciado | gerado_proprio | preview_marca_dagua | pendente",
+      "proof": "nº da licença / projeto Envato / id da geração",
+      "project": "pasta do projeto"
+    },
+    "bpm": null,
+    "energy": "baixa | media | alta",
+    "mood": "",
+    "formats_ok": [
+      "F1_react_split",
+      "F2_selfie_educativo"
+    ],
+    "elevenlabs": {
+      "prompt": "",
+      "duration_s": null,
+      "prompt_influence": null,
+      "cache_file": ""
+    },
+    "approval": "aprovado | reprovado | nao_avaliado",
+    "notes": ""
+  }
+}
