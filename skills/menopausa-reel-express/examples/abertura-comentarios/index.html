@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Abertura comentarios</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Montserrat"; font-weight: 800; src: url("fonts/Montserrat-ExtraBold.ttf"); }
+  @font-face { font-family: "MontB"; font-weight: 700; src: url("fonts/Montserrat-Bold.ttf"); }
+  @font-face { font-family: "Poppins"; font-weight: 600; src: url("fonts/Poppins-SemiBold.ttf"); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; background: #2B0F2E; overflow: hidden; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #bg { background: radial-gradient(70% 45% at 50% 42%, #9a3fa0 0%, #6b2a70 38%, #3a1240 70%, #1e0821 100%); }
+  #rays { left: -660px; top: -360px; width: 2400px; height: 2400px; opacity: .55;
+          background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,230,160,.16) 0deg 7deg, rgba(255,255,255,0) 7deg 22deg);
+          -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, rgba(0,0,0,.7) 30%, transparent 62%);
+          mask-image: radial-gradient(circle at 50% 50%, #000 0%, rgba(0,0,0,.7) 30%, transparent 62%); }
+  .spk { position: absolute; border-radius: 50%; background: #F7D88B; box-shadow: 0 0 10px 3px rgba(247,216,139,.7); }
+  #halo { position: absolute; left: 140px; top: 330px; width: 800px; height: 900px; border-radius: 50%;
+          background: radial-gradient(circle, rgba(247,216,139,.35) 0%, rgba(207,181,226,.18) 40%, transparent 70%); }
+  #gio { position: absolute; left: 10px; top: 330px; width: 1060px; transform-origin: 50% 40%;
+         filter: drop-shadow(0 30px 40px rgba(20,0,25,.5)); }
+  #h1 { position: absolute; left: 0; top: 96px; width: 1080px; text-align: center; }
+  #h1 span { display: inline-block; font-family: "Montserrat"; font-weight: 800; font-size: 60px; color: #fff; letter-spacing: .02em;
+             background: #EA231E; padding: 12px 34px 10px; border-radius: 18px; box-shadow: 0 10px 0 #7d0f0c, 0 22px 40px rgba(0,0,0,.45); }
+  #h2 { position: absolute; left: 0; top: 206px; width: 1080px; text-align: center; font-family: "Montserrat"; font-weight: 800;
+        font-size: 168px; line-height: 1; color: #F7D88B;
+        text-shadow: 0 2px 0 #c9a24e, 0 4px 0 #b88f3c, 0 7px 0 #602963, 0 10px 0 #4d1f50, 0 13px 0 #3f1842, 0 16px 0 #2B0F2E, 0 30px 40px rgba(0,0,0,.6); }
+  .cm { position: absolute; background: #fff; border-radius: 30px; padding: 22px 26px 22px 22px; display: flex; gap: 18px; align-items: flex-start;
+        box-shadow: 0 16px 0 rgba(43,15,46,.35), 0 26px 50px rgba(20,0,25,.5); opacity: 0; transform-origin: 30% 100%; }
+  .cm.r { transform-origin: 70% 100%; }
+  .av { flex: 0 0 auto; width: 74px; height: 74px; border-radius: 50%; padding: 4px;
+        background: conic-gradient(#feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+  .av b { display: flex; width: 100%; height: 100%; border-radius: 50%; border: 4px solid #fff; align-items: center; justify-content: center;
+          font-family: "Montserrat"; font-weight: 800; font-size: 30px; color: #fff; }
+  .bd { flex: 1 1 auto; }
+  .un { font-family: "MontB"; font-weight: 700; font-size: 25px; color: #262626; }
+  .un i { font-style: normal; color: #9a9a9a; font-family: "Poppins"; font-weight: 600; font-size: 22px; }
+  .tx { font-family: "Poppins"; font-weight: 600; font-size: 35px; line-height: 1.22; color: #1b1b1b; margin-top: 4px; }
+  .tx em { font-style: normal; color: #602963; font-family: "Montserrat"; font-weight: 800; }
+  .ht { flex: 0 0 auto; position: relative; width: 40px; height: 40px; margin-top: 18px; font-size: 34px; line-height: 40px; text-align: center; color: #b5b5b5; }
+  .ht .on { position: absolute; left: 0; top: 0; width: 40px; color: #ED4956; opacity: 0; }
+  .sm .tx { font-size: 31px; } .sm .av { width: 60px; height: 60px; } .sm .av b { font-size: 24px; } .sm .un { font-size: 22px; }
+  #pill { position: absolute; left: 0; top: 1700px; width: 1080px; text-align: center; opacity: 0; }
+  #pill span { display: inline-block; font-family: "Montserrat"; font-weight: 800; font-size: 46px; color: #2B0F2E; background: #F7D88B;
+               padding: 16px 38px; border-radius: 60px; box-shadow: 0 9px 0 #b88f3c, 0 22px 40px rgba(0,0,0,.45); }
+  #flash { background: #fff; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="6.0">
+  <div id="bg" class="full"></div>
+  <div id="rays" style="position:absolute"></div>
+  <div id="spk" class="full"></div>
+  <div id="halo"></div>
+  <img id="gio" src="assets/gio3.png" />
+  <div id="h1"><span>VOCÊ TAMBÉM</span></div>
+  <div id="h2">ESQUECE?</div>
+
+  <div id="c1" class="cm" style="left:36px;top:1060px;width:600px">
+    <div class="av" ><b style="background:#c2185b">L</b></div>
+    <div class="bd"><div class="un">lu.mendes <i>· 2 min</i></div><div class="tx">Eu <em>SEMPRE</em> esqueço de tomar 😩</div></div>
+    <div class="ht">♡<span class="on">♥</span></div></div>
+  <div id="c2" class="cm r" style="left:450px;top:1230px;width:600px">
+    <div class="av"><b style="background:#6a1b9a">C</b></div>
+    <div class="bd"><div class="un">cris_52 <i>· 5 min</i></div><div class="tx">Comprei e tá <em>parado no armário</em> 🙈</div></div>
+    <div class="ht">♡<span class="on">♥</span></div></div>
+  <div id="c3" class="cm sm" style="left:24px;top:600px;width:330px">
+    <div class="av"><b style="background:#00897b">R</b></div>
+    <div class="bd"><div class="un">rosana.oli</div><div class="tx">Esqueço todo santo dia 😫</div></div></div>
+  <div id="c4" class="cm" style="left:60px;top:1405px;width:580px">
+    <div class="av"><b style="background:#ef6c00">D</b></div>
+    <div class="bd"><div class="un">deia.santos <i>· 8 min</i></div><div class="tx">Tomo 3 dias e depois <em>esqueço</em>…</div></div>
+    <div class="ht">♡<span class="on">♥</span></div></div>
+  <div id="c5" class="cm sm r" style="left:744px;top:780px;width:320px">
+    <div class="av"><b style="background:#3949ab">S</b></div>
+    <div class="bd"><div class="un">silvia_60</div><div class="tx">Só lembro quando vejo o pote 🤦</div></div></div>
+  <div id="c6" class="cm r" style="left:450px;top:1560px;width:600px">
+    <div class="av"><b style="background:#ad1457">M</b></div>
+    <div class="bd"><div class="un">mariadasgracas <i>· agora</i></div><div class="tx">Começo animada e <em>paro no meio</em> 😅</div></div>
+    <div class="ht">♡<span class="on">♥</span></div></div>
+
+  <div id="pill"><span>💬 +2.347 comentários</span></div>
+  <div id="flash" class="full"></div>
+</div>
+
+<script>
+window.__timelines = window.__timelines || {};
+// sparkles: fixed seed so every render is identical
+(function () {
+  let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const box = document.getElementById("spk");
+  for (let i = 0; i < 26; i++) {
+    const d = document.createElement("div"); d.className = "spk";
+    const z = 3 + r() * 6; d.style.width = d.style.height = z + "px";
+    d.style.left = (r() * 1080) + "px"; d.style.top = (r() * 1500) + "px"; d.style.opacity = (0.25 + r() * 0.6).toFixed(2);
+    d.dataset.dy = (-40 - r() * 90).toFixed(0);
+    box.appendChild(d);
+  }
+})();
+
+function build() {
+  const tl = gsap.timeline({ paused: true });
+  const POP = "back.out(2.2)", SOFT = "power3.out";
+  // whole-scene slow push + rays spin + sparkles drift (alive from frame 0: the first frame is the cover)
+  tl.fromTo("#gio", { scale: 1.0 }, { scale: 1.07, duration: 6.0, ease: "none", immediateRender: false }, 0);
+  tl.fromTo("#rays", { rotation: 0 }, { rotation: 52, duration: 6.0, ease: "none", immediateRender: false }, 0);
+  document.querySelectorAll(".spk").forEach(d => tl.fromTo(d, { y: 0 }, { y: +d.dataset.dy * 1.3, duration: 6.0, ease: "none", immediateRender: false }, 0));
+  tl.fromTo("#halo", { opacity: .7, scale: .95 }, { opacity: 1, scale: 1.05, duration: 1.1, repeat: 4, yoyo: true, ease: "sine.inOut", immediateRender: false }, 0);
+
+  // headline: red pill + giant gold "ESQUECE?" stamp
+  tl.fromTo("#h1 span", { scale: 0.4, rotation: -8 }, { scale: 1, rotation: -2, duration: 0.45, ease: POP, immediateRender: false }, 0.0);
+  tl.fromTo("#h2", { scale: 1.7, opacity: 0.0 }, { scale: 1, opacity: 1, duration: 0.32, ease: "power4.out", immediateRender: false }, 0.08);
+  tl.fromTo("#h2", { rotation: 0 }, { rotation: -1.5, duration: 0.09, repeat: 3, yoyo: true, ease: "none", immediateRender: false }, 0.4);
+
+  // comments pop in one after another, faster and faster
+  const T = [["#c1", 0.35], ["#c2", 1.3], ["#c3", 2.25], ["#c4", 3.2], ["#c5", 4.15], ["#c6", 5.05]];
+  const rot = { "#c1": -3, "#c2": 3, "#c3": -5, "#c4": -2, "#c5": 5, "#c6": 3 };
+  T.forEach(([id, t]) => {
+    tl.fromTo(id, { opacity: 0, scale: 0.25, y: 60, rotation: rot[id] * 3 },
+              { opacity: 1, scale: 1, y: 0, rotation: rot[id], duration: 0.42, ease: POP, immediateRender: false }, t);
+    const h = document.querySelector(id + " .on");
+    if (h) tl.fromTo(h, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: POP, immediateRender: false }, t + 0.4);
+    // idle float while on screen
+    tl.to(id, { y: -10, duration: 0.6, repeat: Math.max(1, Math.floor((5.5 - t - 0.45) / 0.6) - 1), yoyo: true, ease: "sine.inOut" }, t + 0.45);
+  });
+  // social-proof pill
+  tl.fromTo("#pill", { opacity: 0, y: 50, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: POP, immediateRender: false }, 5.28);
+  
+  // headline punch again before the cut
+  
+  
+  
+
+  // exit: everything rushes toward camera, white flash into the video
+  tl.to("#root > *:not(#flash)", { scale: 1.35, duration: 0.45, ease: "power3.in" }, 5.5);
+  tl.to(".cm, #pill, #h1, #h2", { opacity: 0, duration: 0.28, ease: "power2.in" }, 5.6);
+  tl.to("#flash", { opacity: 1, duration: 0.32, ease: "power2.in" }, 5.65);
+  return tl;
+}
+
+Promise.all(Array.from(document.images).map(i => i.decode().catch(() => {}))).then(() => {
+  window.__timelines["main"] = build();
+});
+</script>
+</body>
+</html>

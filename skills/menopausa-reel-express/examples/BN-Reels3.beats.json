@@ -1,0 +1,119 @@
+{
+ "caption": "karaoke_caps",
+ "karaoke": "#650070",
+ "act2": "Uma@26.1",
+ "music_a": "Study Time.WAV",
+ "music_b": "Hip-Hop Upbeat.WAV",
+ "insets": [
+  [
+   2.7,
+   "mas@21.1-0.05",
+   800
+  ],
+  [
+   "misturar@30.0-0.02",
+   "end",
+   820
+  ]
+ ],
+ "floats": [
+  {
+   "id": "g_ativos",
+   "type": "bonus",
+   "style": "grid",
+   "from": 2.8,
+   "to": "mas@21.1-0.35",
+   "title": "No shot de verdade",
+   "items": [
+    {
+     "text": "Farinha de beterraba",
+     "at": 3.0
+    },
+    {
+     "text": "Trans-resveratrol (uva)",
+     "at": 4.0
+    },
+    {
+     "text": "Tirosina",
+     "at": 5.0
+    },
+    {
+     "text": "Coenzima Q10",
+     "at": 6.0
+    },
+    {
+     "text": "Triptofano",
+     "at": 7.5
+    },
+    {
+     "text": "Vitamina B6",
+     "at": 8.5
+    },
+    {
+     "text": "Ácido hialurônico",
+     "at": 10.5
+    },
+    {
+     "text": "+ MUITOS OUTROS",
+     "at": 12.0,
+     "wide": true
+    }
+   ]
+  },
+  {
+   "id": "ck_ativos",
+   "type": "bonus",
+   "style": "checklist",
+   "from": "mais@31.0-0.1",
+   "to": "Digita@39.6-0.1",
+   "items": [
+    {
+     "text": "+ ENERGIA",
+     "at": "energia@33.1"
+    },
+    {
+     "text": "+ LIBIDO",
+     "at": "libido@33.9"
+    },
+    {
+     "text": "+ LUBRIFICAÇÃO",
+     "at": "lubrificação@34.5"
+    },
+    {
+     "text": "+ MEMÓRIA",
+     "at": "memória@35.7"
+    },
+    {
+     "text": "– PESO NAS PERNAS",
+     "at": "peso@36.7"
+    }
+   ]
+  },
+  {
+   "id": "bx_cta",
+   "type": "boxes",
+   "from": "Digita@39.6-0.1",
+   "to": "end",
+   "items": [
+    {
+     "text": "COMENTE",
+     "at": "Digita@39.6",
+     "style": "white",
+     "size": 58
+    },
+    {
+     "text": "“LIBIDO”",
+     "at": "libido@40.5",
+     "style": "plum",
+     "size": 110
+    },
+    {
+     "text": "E RECEBA O LINK NO DIRECT",
+     "at": "link@41.7",
+     "style": "gold",
+     "size": 46
+    }
+   ]
+  }
+ ]
+}

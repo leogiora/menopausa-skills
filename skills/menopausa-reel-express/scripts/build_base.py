@@ -103,9 +103,16 @@ def face_track(base, fps=5):
     return track
 
 
+# approved vivid grade (IMG_4837, 11/11/2026): more saturation/contrast, mids cooled so skin stays natural
+GRADE = "eq=contrast=1.08:saturation=1.2:gamma=0.97:brightness=0.01,colorbalance=rm=-0.035:gm=-0.005:bm=0.02:rs=-0.01,unsharp=5:5:0.35"
+
+
 def main():
     global SRC
     ap = argparse.ArgumentParser(); ap.add_argument("src"); ap.add_argument("--drop", default="")
+    ap.add_argument("--nograde", action="store_true", help="skip the approved vivid grade")
+    ap.add_argument("--nocut", action="store_true", help="footage already edited: one range, no breath cuts, no punch-in")
+    ap.add_argument("--nopunch", action="store_true", help="no alternating punch-in on the cuts (stories 'só corte')")
     a = ap.parse_args()
     SRC = Path(a.src).resolve()
     DROP.extend(tuple(map(float, r.split("-"))) for r in a.drop.split(",") if r)
@@ -113,12 +120,22 @@ def main():
         h = Path.home() / ".claude/skills/video-use/helpers"
         subprocess.run([sys.executable, "-X", "utf8", str(h / "transcribe.py"), str(SRC), "--edit-dir", str(EDIT), "--language", "pt"], check=True)
         subprocess.run([sys.executable, "-X", "utf8", str(h / "pack_transcripts.py"), "--edit-dir", str(EDIT)])
-    ranges = cut_ranges()
+    if a.nocut:
+        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(SRC)],
+                                   capture_output=True, text=True).stdout)
+        ranges = [(0.0, round(int(dur * 30) / 30, 4))]
+        for d0, d1 in sorted(DROP):  # --nocut + --drop: keep everything except the named stumbles (IMG_4867)
+            r0, r1 = ranges.pop()
+            ranges += [(r0, round(int(d0 * 30) / 30, 4)), (round(-(-d1 * 30 // 1) / 30, 4), r1)]
+    else:
+        ranges = cut_ranges()
+    ranges = [r for r in ranges if r[1] - r[0] > 0.05]  # a drop that runs to the end leaves an empty tail range
     segs = []
     for i, (s, e) in enumerate(ranges):
-        zoom = f"crop=iw/{PUNCH}:ih/{PUNCH}:(iw-ow)/2:(ih-oh)*0.3,scale=1080:1920" if i % 2 else ""
+        zoom = f"crop=iw/{PUNCH}:ih/{PUNCH}:(iw-ow)/2:(ih-oh)*0.3,scale=1080:1920" if i % 2 and not a.nopunch else ""
         p = EDIT / f"clips_graded/seg_{i:02d}.mp4"
-        render.extract_segment(SRC, s, e - s, zoom, p, preview=False, rate="30")
+        vf = ",".join(x for x in (zoom, "" if a.nograde else GRADE) if x)
+        render.extract_segment(SRC, s, e - s, vf, p, preview=False, rate="30")
         segs.append(p)
     base = EDIT / "base.mp4"
     render.concat_segments(segs, base, EDIT)

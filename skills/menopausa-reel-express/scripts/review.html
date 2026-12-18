@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisão do Reel</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #1B0A1D; --panel: #2B0F2E; --line: #452049; --text: #F4ECF7; --dim: #B79DC0;
+  --plum: #602963; --lilac: #CFB5E2; --gold: #F7D88B; --red: #EA231E;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 Poppins, system-ui, sans-serif; height: 100vh; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; }
+header { display: flex; align-items: baseline; gap: 14px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+h1 { font: 800 16px Montserrat, sans-serif; margin: 0; letter-spacing: .02em; }
+.dim { color: var(--dim); }
+kbd { font: 500 11px Poppins; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; color: var(--dim); }
+main { display: grid; grid-template-columns: auto 1fr; gap: 20px; padding: 16px 20px; min-height: 0; }
+.player { height: 100%; aspect-ratio: 9/16; background: #000; border-radius: 14px; overflow: hidden; position: relative; }
+video { width: 100%; height: 100%; display: block; }
+.side { display: grid; grid-template-rows: auto auto 1fr; gap: 14px; min-height: 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.card h2 { font: 600 11px Montserrat; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); margin: 0 0 8px; }
+.now { display: flex; gap: 8px; flex-wrap: wrap; min-height: 28px; }
+.chip { border-radius: 999px; padding: 3px 10px; font-size: 12.5px; background: var(--line); }
+.cap-now { font: 500 18px Poppins; min-height: 27px; }
+.cap-now.miss { color: var(--red); }
+.add { display: flex; gap: 8px; }
+.add input { flex: 1; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: var(--text); padding: 8px 10px; font: inherit; }
+.add input:focus { outline: 2px solid var(--gold); border-color: transparent; }
+button { background: var(--gold); color: var(--panel); border: 0; border-radius: 8px; padding: 8px 12px; font: 600 13px Montserrat; cursor: pointer; }
+.notes { overflow: auto; display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.note { display: grid; grid-template-columns: 52px 1fr auto; gap: 8px; align-items: start; padding: 7px 8px; border-radius: 8px; cursor: pointer; }
+.note:hover { background: var(--line); }
+.note .t { font: 600 12px Montserrat; color: var(--gold); padding-top: 2px; }
+.note.done .txt { text-decoration: line-through; color: var(--dim); }
+.note .x { background: none; color: var(--dim); padding: 0 4px; font-size: 16px; }
+.notes-card { display: flex; flex-direction: column; min-height: 0; }
+.empty { color: var(--dim); font-size: 13px; padding: 4px 0; }
+footer { border-top: 1px solid var(--line); padding: 10px 20px 14px; user-select: none; }
+.tl { position: relative; }
+.lane { display: grid; grid-template-columns: 96px 1fr; align-items: center; height: 26px; }
+.lane .name { font: 600 10.5px Montserrat; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+.track { position: relative; height: 20px; background: rgba(255,255,255,.03); border-radius: 4px; }
+.blk { position: absolute; top: 2px; bottom: 2px; border-radius: 4px; font-size: 10.5px; line-height: 16px; padding: 0 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; color: #fff; }
+.blk:hover { outline: 2px solid var(--text); z-index: 2; }
+.blk.active { outline: 2px solid var(--gold); }
+.tick { position: absolute; top: 2px; bottom: 2px; width: 2px; border-radius: 1px; }
+.ruler { height: 18px; position: relative; font-size: 10px; color: var(--dim); }
+.ruler span { position: absolute; transform: translateX(-50%); }
+.pin { position: absolute; top: -2px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--gold); cursor: pointer; }
+.head { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--gold); pointer-events: none; box-shadow: 0 0 8px var(--gold); }
+.scrub { position: absolute; inset: 0 0 0 96px; cursor: ew-resize; }
+.tip { position: fixed; z-index: 9; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px; width: 160px; display: none; font-size: 12px; }
+.tip img { width: 100%; border-radius: 6px; display: block; margin-bottom: 6px; background: #000; aspect-ratio: 9/16; object-fit: cover; }
+.legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--dim); margin-top: 6px; padding-left: 96px; flex-wrap: wrap; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Revisão</h1>
+  <span class="dim" id="time">0,0 s</span>
+  <span class="dim" style="margin-left:auto"><kbd>espaço</kbd> play · <kbd>← →</kbd> 1 s · <kbd>, .</kbd> 1 quadro · <kbd>C</kbd> comentar</span>
+</header>
+<main>
+  <div class="player"><video id="v" src="/video" preload="auto" playsinline></video></div>
+  <div class="side">
+    <div class="card"><h2>Na tela agora</h2><div class="now" id="now"></div></div>
+    <div class="card"><h2>Legenda</h2><div class="cap-now" id="cap"></div></div>
+    <div class="card notes-card">
+      <h2>Comentários <span id="ncount"></span></h2>
+      <form class="add" id="add"><input id="in" placeholder="Pausa no ponto e escreve o ajuste…" autocomplete="off"><button>Comentar em <span id="at">0,0</span> s</button></form>
+      <div class="notes" id="notes"></div>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="tl" id="tl">
+    <div class="lane"><span></span><div class="ruler" id="ruler"></div></div>
+    <div class="lane"><span class="name">Profundidade</span><div class="track" id="L-depth"></div></div>
+    <div class="lane"><span class="name">Elementos</span><div class="track" id="L-float"></div></div>
+    <div class="lane"><span class="name">Legenda</span><div class="track" id="L-cap"></div></div>
+    <div class="lane"><span class="name">Cortes · SFX</span><div class="track" id="L-cut"></div></div>
+    <div class="scrub" id="scrub"><div class="head" id="head"></div></div>
+  </div>
+  <div class="legend" id="legend"></div>
+</footer>
+<div class="tip" id="tip"><img id="tipimg" alt=""><div id="tiptxt"></div></div>
+<script>
+const COLORS = { depth: "#602963", boxes: "#B3261E", word: "#9A7A1E", frame: "#7B4FA0", card: "#3E6A8A", trio: "#2F7A64", bf: "#1F1F1F", study: "#3E6A8A", lens: "#555", cap: "#4A2D50", capE: "#8A5A9E" };
+const NAMES = { depth: "número em profundidade", boxes: "caixas", word: "palavra grande", frame: "quebra de moldura", trio: "B-roll", bf: "black friday" };
+const $ = id => document.getElementById(id), v = $("v");
+let D, notes = [], dragging = false;
+const fmt = t => t.toFixed(1).replace(".", ",");
+const pct = t => (t / D.duration * 100) + "%";
+
+function blk(lane, a, b, color, text, data) {
+  const e = document.createElement("div");
+  e.className = "blk"; e.style.left = pct(a); e.style.width = `calc(${pct(b - a)} - 2px)`; e.style.background = color; e.textContent = text;
+  Object.assign(e.dataset, data); $(lane).append(e); return e;
+}
+function tick(lane, t, color, title) {
+  const e = document.createElement("div"); e.className = "tick"; e.style.left = pct(t); e.style.background = color; e.title = title; $(lane).append(e);
+}
+
+async function load() {
+  D = await (await fetch("/data")).json();
+  notes = D.notes; $("title").textContent = "Revisão · " + D.name; document.title = "Revisão · " + D.name;
+  for (let s = 0; s <= D.duration; s += 5) { const e = document.createElement("span"); e.style.left = pct(s); e.textContent = s + "s"; $("ruler").append(e); }
+  D.items.forEach(it => blk("L-" + it.lane, it.a, it.b, COLORS[it.type] || "#555", it.label, { id: it.id, a: it.a, b: it.b, type: it.type, label: it.label }));
+  D.caps.forEach(c => blk("L-cap", c.a, c.b, c.style === "E" ? COLORS.capE : COLORS.cap, "", { a: c.a, label: c.text }));
+  D.nocap.forEach(w => tick("L-cap", w.t, "var(--red)", "sem legenda: " + w.text));
+  D.cuts.forEach(t => tick("L-cut", t, "var(--lilac)", "corte"));
+  D.sfx.forEach(s => tick("L-cut", s.t, "var(--gold)", s.name));
+  const used = [...new Set(D.items.map(i => i.type))];
+  $("legend").innerHTML = used.map(t => `<span><i style="background:${COLORS[t] || "#555"}"></i>${NAMES[t] || t}</span>`).join("")
+    + `<span><i style="background:var(--red)"></i>fala sem legenda (${D.nocap.length})</span><span><i style="background:var(--lilac)"></i>corte</span><span><i style="background:var(--gold)"></i>sfx</span>`;
+  renderNotes();
+}
+
+function renderNotes() {
+  notes.sort((a, b) => a.t - b.t);
+  $("ncount").textContent = notes.length ? `(${notes.filter(n => !n.done).length} abertos)` : "";
+  $("notes").innerHTML = notes.length ? "" : `<div class="empty">Nenhum comentário ainda. Pausa no ponto, escreve e aperta Enter — eu leio daqui.</div>`;
+  notes.forEach((n, i) => {
+    const e = document.createElement("div"); e.className = "note" + (n.done ? " done" : "");
+    e.innerHTML = `<span class="t">${fmt(n.t)} s</span><span class="txt"></span><button class="x" title="apagar">×</button>`;
+    e.querySelector(".txt").textContent = n.text;
+    e.onclick = () => { v.currentTime = n.t; };
+    e.querySelector(".x").onclick = ev => { ev.stopPropagation(); notes.splice(i, 1); save(); };
+    $("notes").append(e);
+  });
+  document.querySelectorAll(".pin").forEach(p => p.remove());
+  notes.forEach(n => { const p = document.createElement("div"); p.className = "pin"; p.style.left = pct(n.t); p.title = n.text; p.onclick = () => v.currentTime = n.t; $("ruler").append(p); });
+}
+async function save() { renderNotes(); await fetch("/notes", { method: "POST", body: JSON.stringify(notes) }); }
+
+$("add").onsubmit = e => {
+  e.preventDefault(); const text = $("in").value.trim(); if (!text) return;
+  notes.push({ t: +v.currentTime.toFixed(2), text, at: new Date().toISOString() }); $("in").value = ""; save(); $("in").blur();
+};
+
+function frame() {
+  const t = v.currentTime;
+  if (D) {
+    $("head").style.left = pct(t); $("time").textContent = `${fmt(t)} / ${fmt(D.duration)} s`; $("at").textContent = fmt(t);
+    const on = D.items.filter(i => i.a <= t && t < i.b);
+    const key = on.map(i => i.id).join();
+    if ($("now").dataset.key !== key) {
+      $("now").dataset.key = key;
+      $("now").innerHTML = on.map(i => `<span class="chip" style="background:${COLORS[i.type] || "#555"}"></span>`).join("") || `<span class="dim">só a Gio</span>`;
+      [...$("now").children].forEach((c, k) => on[k] && (c.textContent = on[k].label));
+      document.querySelectorAll(".blk[data-id]").forEach(b => b.classList.toggle("active", on.some(i => i.id === b.dataset.id)));
+    }
+    const c = D.caps.find(c => c.a <= t && t < c.b), miss = !c && D.nocap.find(w => w.t <= t && t < w.t + 0.6);
+    $("cap").textContent = c ? c.text : miss ? "⚠ fala sem legenda: " + miss.text : "";
+    $("cap").className = "cap-now" + (miss ? " miss" : "");
+  }
+  requestAnimationFrame(frame);
+}
+
+function seekFrom(ev) { const r = $("scrub").getBoundingClientRect(); v.currentTime = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * D.duration; }
+$("tl").addEventListener("pointerdown", ev => {
+  if (ev.target.classList.contains("pin")) return;
+  const b = ev.target.closest(".blk"); if (b) { v.currentTime = +b.dataset.a + 0.05; return; }
+  dragging = true; seekFrom(ev);
+});
+addEventListener("pointermove", ev => {
+  if (dragging) seekFrom(ev);
+  const b = ev.target.closest && ev.target.closest(".blk"), tip = $("tip");
+  if (!b) { tip.style.display = "none"; return; }
+  tip.style.display = "block"; tip.style.left = Math.min(ev.clientX + 14, innerWidth - 180) + "px"; tip.style.top = (ev.clientY - 330) + "px";
+  $("tipimg").style.display = b.dataset.id ? "block" : "none";
+  if (b.dataset.id && $("tipimg").dataset.id !== b.dataset.id) { $("tipimg").dataset.id = b.dataset.id; $("tipimg").src = "/thumb/" + b.dataset.id + ".jpg"; }
+  $("tiptxt").textContent = `${fmt(+b.dataset.a)} s · ${b.dataset.label}`;
+});
+addEventListener("pointerup", () => dragging = false);
+addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") { if (e.key === "Escape") e.target.blur(); return; }
+  const k = e.key;
+  if (k === " ") { e.preventDefault(); v.paused ? v.play() : v.pause(); }
+  else if (k === "ArrowLeft") v.currentTime -= 1; else if (k === "ArrowRight") v.currentTime += 1;
+  else if (k === ",") { v.pause(); v.currentTime -= 1 / 30; } else if (k === ".") { v.pause(); v.currentTime += 1 / 30; }
+  else if (k.toLowerCase() === "c") { e.preventDefault(); v.pause(); $("in").focus(); }
+});
+v.onclick = () => v.paused ? v.play() : v.pause();
+load(); frame();
+</script>
+</body>
+</html>

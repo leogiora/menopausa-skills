@@ -3,6 +3,8 @@
 Pipeline de Reels da Gio para o Claude Code: corte, legenda, motion, trilha, SFX e versão WhatsApp.
 Comando principal: skill `menopausa-reel-express` (`scripts/run.py`).
 
+Padrão atual (18/12/2026): legenda `karaoke_caps` roxa, trilha `bombinsound-hip-hop-vlog-no-one` a −15 dB, B-roll novo do Envato (precisa estar logado no Envato pelo Chrome).
+
 ## O que tem aqui
 | Pasta | Vai para |
 |---|---|

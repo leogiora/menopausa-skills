@@ -1,0 +1,160 @@
+{
+ "caption": "karaoke_caps",
+ "karaoke": "#650070",
+ "act2": "Black@42.5-0.6",
+ "music_a": "Chill.WAV",
+ "music_b": "soundsurfer-hip-hop-music-575123.mp3",
+ "floats": [
+  {
+   "id": "fan_perdas",
+   "type": "bonus",
+   "style": "fan",
+   "from": "Primeiro@2.0-0.25",
+   "to": "problema@11.4+0.4",
+   "items": [
+    {
+     "icon": "⚡",
+     "text": "1º<br>ENERGIA",
+     "at": "energia@3.2"
+    },
+    {
+     "icon": "💧",
+     "text": "2º<br>LUBRIFICAÇÃO",
+     "at": "lubrificação@4.6"
+    },
+    {
+     "icon": "💔",
+     "text": "3º<br>LIBIDO",
+     "at": "libido@6.8"
+    }
+   ]
+  },
+  {
+   "id": "ck_devolve",
+   "type": "bonus",
+   "style": "checklist",
+   "from": "devolve@20.3-0.3",
+   "to": "chama@27.7-0.15",
+   "items": [
+    {
+     "text": "LIBIDO",
+     "at": "libido@21.0"
+    },
+    {
+     "text": "ENERGIA",
+     "at": "energia@21.8"
+    },
+    {
+     "text": "LUBRIFICAÇÃO",
+     "at": "lubrificação@22.3"
+    },
+    {
+     "text": "ORGASMO",
+     "at": "orgasmo@23.5"
+    }
+   ]
+  },
+  {
+   "id": "w_pinus",
+   "type": "word",
+   "from": "chama@27.7-0.15",
+   "to": "dentro@32.5-0.1",
+   "at": "chama@27.7+0.4",
+   "word": "PINUS PINASTER",
+   "size": 110,
+   "sub": {
+    "text": "DO PINHEIRO AFRICANO 🌲",
+    "at": "pinheiro@30.3"
+   }
+  },
+  {
+   "id": "w_8sem",
+   "type": "word",
+   "from": "capaz@34.3-0.2",
+   "to": "melhor@40.3-0.1",
+   "at": "8@36.2",
+   "word": "8 SEMANAS",
+   "size": 140,
+   "pre": {
+    "text": "MAIS LIBIDO EM ATÉ",
+    "at": "aumentar@34.8"
+   },
+   "sub": {
+    "text": "COMPROVADO CIENTIFICAMENTE ✅",
+    "at": "comprovado@37.9"
+   }
+  },
+  {
+   "id": "nt_black",
+   "type": "bonus",
+   "style": "notify",
+   "from": "Black@42.5-0.3",
+   "to": "oportunidade@47.3-0.1",
+   "items": [
+    {
+     "icon": "🖤",
+     "title": "Black November",
+     "text": "Shot da Libido em oferta",
+     "at": "Black@42.5"
+    },
+    {
+     "icon": "🔥",
+     "title": "Menor preço",
+     "text": "que já existiu",
+     "at": "menor@45.0"
+    }
+   ]
+  },
+  {
+   "id": "cp_benef",
+   "type": "bonus",
+   "style": "coupon",
+   "label": "MAIS",
+   "from": "oportunidade@47.3-0.1",
+   "to": "Faz@54.3-0.1",
+   "items": [
+    {
+     "sub": "volta a ter",
+     "text": "ENERGIA E LIBIDO",
+     "at": "energia@48.5"
+    },
+    {
+     "sub": "adeus ressecamento",
+     "text": "LUBRIFICAÇÃO",
+     "at": "lubrificação@49.5"
+    },
+    {
+     "sub": "e muito mais",
+     "text": "MEMÓRIA E PERNAS LEVES",
+     "at": "memória@50.9"
+    }
+   ]
+  },
+  {
+   "id": "bx_cta",
+   "type": "boxes",
+   "from": "comenta@55.2-0.15",
+   "to": "porque@58.17-0.1",
+   "items": [
+    {
+     "text": "COMENTE",
+     "at": "comenta@55.2",
+     "style": "white",
+     "size": 44
+    },
+    {
+     "text": "“LIBIDO”",
+     "at": "libido@56.2",
+     "style": "plum",
+     "size": 80
+    },
+    {
+     "text": "E RECEBA O LINK NO DIRECT",
+     "at": "mando@57.1",
+     "style": "gold",
+     "size": 36
+    }
+   ]
+  }
+ ]
+}

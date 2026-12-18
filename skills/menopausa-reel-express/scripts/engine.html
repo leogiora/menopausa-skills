@@ -8,12 +8,24 @@
 <style>
   @font-face { font-family: "Poppins"; font-weight: 600; src: url("fonts/Poppins-SemiBold.ttf"); }
   @font-face { font-family: "Montserrat"; font-weight: 800; src: url("fonts/Montserrat-ExtraBold.ttf"); }
+  @font-face { font-family: "Georgia"; font-weight: 400; src: url("fonts/Georgia.ttf"); }
   @font-face { font-family: "Montserrat"; font-weight: 700; src: url("fonts/Montserrat-Bold.ttf"); }
   :root { --plum: #602963; --deep: #2B0F2E; --lilac: #CFB5E2; --gold: #F7D88B; --red: #EA231E; --pill: #E83439; }
   body { margin: 0; background: #000; }
   #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
   #camwrap { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 0; }
+  #cambg { position: absolute; left: -60px; top: -100px; width: 1200px; height: 2133px; object-fit: cover; filter: blur(34px) brightness(.9) saturate(1.05); z-index: 0; }
   #cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  /* cold open teaser (24.11 Reels 1): plum letterbox + vignette + hook line, the cam pushes in underneath */
+  #teaser { position: absolute; inset: 0; z-index: 4; pointer-events: none; font-family: "Montserrat"; font-weight: 800; }
+  .tz-vig { position: absolute; inset: 0; background: radial-gradient(70% 55% at 50% 38%, transparent 45%, rgba(20,5,24,.85) 100%); }
+  .tz-grain { position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px; opacity: .16; mix-blend-mode: overlay;
+              background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+  .tz-bar { position: absolute; left: 0; width: 1080px; height: 190px; background: var(--deep); display: flex; align-items: center; justify-content: center; }
+  .tz-top { top: 0; border-bottom: 4px solid var(--gold); } .tz-bot { bottom: 0; border-top: 4px solid var(--gold); }
+  .tz-top b { color: var(--gold); font-size: 46px; } .tz-bot b { color: var(--lilac); font-size: 34px; font-weight: 700; }
+  .tz-dot { width: 26px; height: 26px; border-radius: 50%; background: var(--red); margin-right: 18px; box-shadow: 0 0 14px var(--red); }
+  .splitcam { position: absolute; left: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
   .broll { position: absolute; left: 0; top: 0; width: 1080px; height: 1000px; object-fit: cover; z-index: 1; }
   .panel { position: absolute; left: 0; top: 0; width: 1080px; height: 1000px; overflow: hidden; z-index: 2;
            font-family: "Montserrat"; font-weight: 800; color: #fff; }
@@ -24,14 +36,17 @@
   .lilacbg { position: absolute; inset: 0; background: linear-gradient(165deg, #F3E9F8 0%, var(--lilac) 100%); }
   .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(43,15,46,.30) 0%, rgba(43,15,46,.55) 55%, rgba(43,15,46,.85) 100%); }
   .shade-left { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(43,15,46,.88) 0%, rgba(43,15,46,.55) 60%, rgba(43,15,46,.35) 100%); }
+  .broll.full { height: 1920px; z-index: 1; -webkit-mask-image: none; mask-image: none; }
   .lower { position: absolute; left: 0; top: 1400px; width: 1080px; height: 300px; z-index: 3; font-family: "Montserrat"; font-weight: 800; color: #fff; }
   #caps { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
   .cap { position: absolute; left: 30px; right: 30px; text-align: center; color: #fff; white-space: nowrap; opacity: 0;
-         text-shadow: 0 4px 16px rgba(0,0,0,.55), 0 2px 3px rgba(0,0,0,.65); }
+         text-shadow: 1px 2px 0 #E2C8EC, 2px 4px 0 #A970BF, 3px 6px 0 #73377F, 4px 8px 0 #3B163E, 0 12px 20px rgba(0,0,0,.55); }  /* extruded 3D */
   .cap.L1 { font-family: "Poppins"; font-weight: 600; }
   .cap.E { font-family: "Montserrat"; font-weight: 800; letter-spacing: 1px; }
   .cap span { display: inline-block; margin: 0 .11em; }
-  .cap .kw { padding: 0 .16em; border-radius: .2em; }  /* karaoke: the spoken word sits on a pill */
+  .cap .kw { padding: 0 .16em; border-radius: .2em; }
+  .cap.K { font-family: "Montserrat"; font-weight: 800; letter-spacing: 1px; }
+  .cap.K span { padding: .02em .16em .06em; margin: 0 .03em; border-radius: .14em; }  /* karaoke: the spoken word sits on a pill */
   .center { position: absolute; left: 0; right: 0; text-align: center; }
   .box { display: inline-block; padding: 10px 34px 14px; border-radius: 18px; }
   .o0 { opacity: 0; }
@@ -94,6 +109,8 @@
   .bigbox { top: 360px; z-index: 3; }
   .bigbox .box { background: var(--plum); font-size: 112px; border: 6px solid #fff; box-shadow: 0 16px 40px rgba(0,0,0,.45); }
   /* lower zone */
+  .pill .box, .cta-btn .box, .cta-corre .box { box-shadow: 0 10px 0 #9E1410, 0 24px 30px rgba(0,0,0,.4) !important; }  /* 3D slabs like .bx */
+  .pill.alt .box, .cta-tag .box { box-shadow: 0 8px 0 #3B163E, 0 20px 26px rgba(0,0,0,.4) !important; }
   .pill .box { background: var(--pill); font-size: 50px; letter-spacing: 3px; padding: 12px 40px 14px; border-radius: 60px; }
   .pill .dot { display: inline-block; width: 24px; height: 24px; border-radius: 50%; background: #fff; margin-right: 18px; vertical-align: 4px; }
   .pill.alt .box { background: var(--plum); }
@@ -102,22 +119,107 @@
   .cta-arrow { font-size: 70px; }
   .cta-tag .box { background: var(--plum); font-size: 38px; letter-spacing: 2px; padding: 10px 28px 12px; border-radius: 12px; }
   /* floats (full-frame presenter) */
+  .sp-dim { position: absolute; inset: 0; background: rgba(8,2,10,.68); }
+  .sp-pop { position: absolute; z-index: 7; overflow: hidden; border-radius: 22px; box-shadow: 0 0 0 5px #F7D88B, 0 0 40px 8px rgba(247,216,139,.55), 0 40px 70px rgba(0,0,0,.65); }
+  .sp-keep { position: absolute; z-index: 4; overflow: hidden; border-radius: 16px; box-shadow: 0 0 0 3px rgba(247,216,139,.85), 0 0 30px 4px rgba(247,216,139,.35); }
+  .sp-keep video { position: absolute; width: 1080px; height: 1920px; max-width: none; }
+  .sp-pop video { position: absolute; width: 1080px; height: 1920px; max-width: none; }
+  .cm { position: absolute; left: 60px; right: 60px; }
+  .cm-live { display: inline-flex; align-items: center; gap: 14px; background: var(--red); color: #fff; font-family: "Montserrat"; font-weight: 800;
+             font-size: 34px; letter-spacing: 1px; padding: 12px 26px 13px 22px; border-radius: 14px; box-shadow: 0 8px 0 #9E1410, 0 18px 28px rgba(0,0,0,.35); }
+  .cm-live i { width: 18px; height: 18px; border-radius: 50%; background: #fff; display: block; }
+  .cm-card { position: relative; margin-top: 22px; display: flex; gap: 24px; align-items: flex-start; background: #fff; border-radius: 34px;
+             padding: 30px 30px 26px; box-shadow: 0 22px 44px rgba(43,15,46,.45); }
+  .cm-av { flex: 0 0 96px; height: 96px; border-radius: 50%; padding: 5px; background: linear-gradient(45deg, #F7D88B, #EA231E 45%, #A247B5); }
+  .cm-av svg { width: 86px; height: 86px; border-radius: 50%; background: var(--plum); border: 4px solid #fff; display: block; box-sizing: border-box; }
+  .cm-body { flex: 1; min-width: 0; }
+  .cm-user { font-family: "Montserrat"; font-weight: 800; font-size: 34px; color: #111; line-height: 1.3; }
+  .cm-user span { font-weight: 700; color: #8E8E8E; }
+  .cm-text { font-family: "Poppins"; font-weight: 600; color: #262626; line-height: 1.3; margin-top: 4px; }
+  .cm-meta { font-family: "Montserrat"; font-weight: 700; font-size: 28px; color: #8E8E8E; margin-top: 10px; }
+  .cm-heart { position: relative; flex: 0 0 48px; height: 48px; margin-top: 40px; font-size: 46px; line-height: 48px; text-align: center; color: #8E8E8E; }
+  .cm-heart b { position: absolute; inset: 0; font-weight: 400; }
+  .cm-heart .on { color: #EA231E; opacity: 0; }
+  .sc { position: absolute; left: 65px; width: 950px; display: flex; gap: 16px; font-family: "Montserrat"; font-weight: 800; }
+  .sc-c { flex: 1; position: relative; background: rgba(43,15,46,.9); border: 4px solid #CFB5E2; border-radius: 24px; padding: 9px 8px 8px; text-align: center;
+          box-shadow: 0 8px 0 #602963, 0 16px 28px rgba(0,0,0,.45); }
+  .sc-l { color: #fff; font-size: 26px; line-height: 1.1; white-space: nowrap; }
+  .sc-n { position: relative; height: 76px; }
+  .sc-d { position: absolute; left: 0; right: 0; top: 0; font-size: 70px; line-height: 76px; color: #F7D88B; opacity: 0;
+          text-shadow: 2px 3px 0 #A970BF, 3px 6px 0 #3B163E, 0 8px 14px rgba(0,0,0,.5); }
+  .sc-plus { position: absolute; right: 10px; top: 34px; font-size: 30px; color: #fff; background: #EA231E; border-radius: 12px; padding: 0 10px; box-shadow: 0 5px 0 #9E1410; }
+  .sc-dots { height: 22px; display: flex; justify-content: center; gap: 9px; }
+  .sc-dot { display: block; width: 20px; height: 20px; border-radius: 50%; background: #F7D88B; box-shadow: 0 0 10px rgba(247,216,139,.9), 0 3px 0 #A970BF; opacity: 0; }
+  .sc-crown { position: absolute; left: 12px; top: 38px; font-size: 52px; }
+  .note { position: absolute; transform: translateX(-50%); background: #fff; color: #111; font-family: "Georgia"; font-weight: 400;
+          line-height: 1.22; text-align: center; padding: .28em .55em .32em; white-space: nowrap; }
+  /* inset (close selfie, IG safe zone): presenter in a card, content under it */
+  .in-bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 20%, #7B3A80 0%, #602963 40%, #2B0F2E 100%); }
+  .in-card { position: absolute; z-index: 4; overflow: hidden; border-radius: 34px; box-shadow: 0 0 0 6px #F7D88B, 0 24px 50px rgba(0,0,0,.55); }
+  .in-card video { position: absolute; max-width: none; }
+  /* cutouts: cards cut out of the team's art, floating over the video (Lara 16.11) */
+  .ct { position: absolute; z-index: 6; max-width: none; filter: drop-shadow(0 14px 22px rgba(0,0,0,.45)); }
+  .ct.flat { filter: none; }
+  /* bonus lists: the 7 approved styles (2026-11-11) */
+  .bn { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+  .bn-it { opacity: 0; }
+  .bn-grid .gh { font-family: Montserrat; font-weight: 800; font-size: 40px; color: #F7D88B; letter-spacing: 1px; text-transform: uppercase; text-shadow: 0 4px 14px rgba(0,0,0,.5); }
+  .bn-grid .gg { display: grid; grid-template-columns: 420px 420px; gap: 16px; }
+  .bn-grid .bn-it { display: flex; align-items: center; gap: 16px; height: 112px; box-sizing: border-box; padding: 0 22px; border-radius: 28px; background: #fff; color: #2B0F2E; font-family: Montserrat; font-weight: 800; font-size: 31px; line-height: 1.1; box-shadow: 0 12px 28px rgba(0,0,0,.35); }
+  .bn-grid .bn-it b { flex: none; width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(160deg, #7B3A80, #602963); color: #F7D88B; display: flex; align-items: center; justify-content: center; font-size: 32px; }
+  .bn-grid .bn-it.wide { grid-column: 1 / 3; justify-content: center; background: #F7D88B; height: 92px; }
+  .bn-grid .bn-it.wide b { display: none; }
+  .bn-checklist .bn-it { display: flex; align-items: center; gap: 22px; width: 840px; box-sizing: border-box; padding: 20px 30px; border-radius: 30px; background: #fff; color: #602963; font-size: 38px; box-shadow: 0 12px 28px rgba(0,0,0,.3); }
+  .bn-checklist i { flex: none; width: 64px; height: 64px; border-radius: 50%; background: #e7e0ea; color: transparent; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 40px; }
+  .bn-price .bn-it { position: relative; width: 640px; padding: 20px 240px 20px 30px; border-radius: 26px; background: #2B0F2E; border: 4px solid #F7D88B; color: #fff; font-size: 38px; }
+  .bn-price s { position: relative; display: inline-block; font-family: Poppins; font-weight: 600; color: #CFB5E2; font-size: 32px; text-decoration: none; }
+  .bn-price s em { position: absolute; left: -4px; right: -4px; top: 52%; height: 6px; background: #EA231E; transform-origin: 0 50%; }
+  .bn-price b { display: block; font-weight: 800; }
+  .bn-price u { position: absolute; right: -20px; top: 20px; text-decoration: none; background: #EA231E; color: #fff; font-size: 44px; padding: 10px 24px; border-radius: 14px; box-shadow: 0 10px 22px rgba(0,0,0,.4); }
+  .bn-notify { justify-content: flex-start; }
+  .bn-notify .bn-it { position: absolute; top: 0; left: 120px; width: 840px; box-sizing: border-box; display: flex; align-items: center; gap: 22px; padding: 22px 26px; border-radius: 42px; background: rgba(245,240,248,.95); box-shadow: 0 16px 40px rgba(0,0,0,.35); }
+  .bn-notify .ic { flex: none; width: 90px; height: 90px; border-radius: 22px; background: #602963; display: flex; align-items: center; justify-content: center; font-size: 46px; }
+  .bn-notify .tx { flex: 1; font-family: Poppins; font-weight: 600; color: #2B0F2E; font-size: 30px; line-height: 1.2; }
+  .bn-notify .tx b { display: block; font-family: Montserrat; font-weight: 800; font-size: 34px; }
+  .bn-notify .tm { font-family: Poppins; font-weight: 600; color: #8a7a90; font-size: 26px; align-self: flex-start; }
+  .bn-gift .bn-it { position: relative; width: 620px; padding: 26px 34px 26px 150px; border-radius: 30px; background: #602963; color: #fff; font-size: 38px; overflow: hidden; box-shadow: 0 16px 36px rgba(0,0,0,.4); }
+  .bn-gift .bn-it:before { content: ""; position: absolute; left: 66px; top: 0; bottom: 0; width: 32px; background: #F7D88B; }
+  .bn-gift i { position: absolute; left: 44px; top: 50%; margin-top: -32px; font-style: normal; font-size: 58px; }
+  .bn-gift small { display: block; font-family: Poppins; font-weight: 600; font-size: 26px; color: #F7D88B; letter-spacing: 4px; }
+  .bn-coupon .bn-it { display: flex; width: 860px; border-radius: 26px; overflow: hidden; box-shadow: 0 16px 36px rgba(0,0,0,.4); }
+  .bn-coupon .cs { flex: none; width: 180px; background: #EA231E; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 26px; letter-spacing: 2px; border-right: 6px dashed #fff; }
+  .bn-coupon .cs b { font-size: 60px; letter-spacing: 0; }
+  .bn-coupon .bd { flex: 1; background: #fff; color: #2B0F2E; padding: 24px 30px; font-size: 36px; }
+  .bn-coupon .bd small { display: block; font-family: Poppins; font-weight: 600; color: #602963; font-size: 28px; }
+  .bn-receipt .rc { width: 680px; background: #fbf8f2; color: #222; font-family: 'Courier New', monospace; font-weight: 700; font-size: 32px; padding: 28px 34px 40px; box-shadow: 0 20px 44px rgba(0,0,0,.45);
+                    -webkit-mask: radial-gradient(circle 14px at 50% 100%, transparent 98%, #000) 0 0/32px 100% repeat-x; }
+  .bn-receipt h4 { margin: 0 0 12px; text-align: center; font-family: Montserrat; font-weight: 800; font-size: 36px; color: #602963; }
+  .bn-receipt .l { display: flex; justify-content: space-between; gap: 20px; border-bottom: 2px dashed #bbb; padding: 10px 0; opacity: 0; }
+  .bn-receipt .l s { color: #999; }
+  .bn-receipt .tt { display: flex; justify-content: space-between; margin-top: 16px; font-family: Montserrat; font-weight: 800; font-size: 42px; color: #EA231E; opacity: 0; }
+  .bn-fan .bn-it { position: absolute; left: 50%; top: 50%; width: 330px; height: 400px; margin: -200px 0 0 -165px; box-sizing: border-box; padding: 20px; border-radius: 34px; background: #fff; border: 8px solid #602963;
+                   display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #602963; font-size: 30px; line-height: 1.15; box-shadow: 0 18px 40px rgba(0,0,0,.4); transform-origin: 50% 140%; }
+  .bn-fan .bn-it:nth-child(3n+3) { background: #F7D88B; color: #2B0F2E; border-color: #2B0F2E; }
+  .bn-fan .e { font-size: 96px; margin-bottom: 14px; }
   .float { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 6; font-family: "Montserrat"; font-weight: 800; color: #fff; }
   .lensv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 4; }
   .lens-ring { position: absolute; border-radius: 50%; box-sizing: border-box; border: 6px solid rgba(255,255,255,.95); overflow: hidden;
                box-shadow: 0 0 40px 12px rgba(255,255,255,.40), 0 18px 40px rgba(0,0,0,.30); }
   .lens-pic { position: absolute; inset: 0; border-radius: 50%; }
   .fcard { position: absolute; z-index: 5; object-fit: cover; box-sizing: border-box; border: 8px solid #fff; border-radius: 34px;
-           box-shadow: 0 22px 50px rgba(43,15,46,.45); background: #fff; }
+           box-shadow: 0 14px 0 #D9C6E2, 0 34px 50px rgba(43,15,46,.5); background: #fff; }
   .chip, .bx { position: absolute; left: 0; right: 0; text-align: center; }
   .chip .box { background: var(--plum); font-size: 44px; letter-spacing: 1px; padding: 10px 30px 12px; border-radius: 16px; box-shadow: 0 10px 26px rgba(0,0,0,.35); }
   .fw { position: absolute; left: 30px; right: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-        text-align: center; filter: drop-shadow(0 0 2px rgba(43,15,46,.95)) drop-shadow(0 0 6px rgba(43,15,46,.8)) drop-shadow(0 5px 12px rgba(43,15,46,.7)); }  /* readable over white clothes (IMG_4463) */
+        text-align: center; filter: drop-shadow(0 0 2px rgba(43,15,46,.95)) drop-shadow(2px 3px 0 #A247B5) drop-shadow(2px 3px 0 #7B3A80)
+        drop-shadow(2px 3px 0 #602963) drop-shadow(2px 3px 0 #3B163E) drop-shadow(0 10px 16px rgba(43,15,46,.75)); }  /* extruded 3D + readable over white clothes (IMG_4463) */
   .fw-word { line-height: 1.08; padding: 0 12px; color: transparent; -webkit-background-clip: text; background-clip: text;             background-image: linear-gradient(180deg, #FFFFFF 0%, #F7DDFB 30%, #D891E3 66%, #A247B5 100%); }
   .fw-pre, .fw-sub { color: var(--gold); line-height: 1.2; }
-  .bx .box { padding: 12px 36px 16px; border-radius: 18px; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
-  .bx.s-red .box { background: var(--red); } .bx.s-plum .box { background: var(--plum); }
-  .bx.s-white .box { background: #fff; color: var(--plum); } .bx.s-gold .box { background: var(--gold); color: var(--deep); }
+  .bx .box { padding: 12px 36px 16px; border-radius: 18px; }  /* 3D slabs: solid darker underside + cast shadow */
+  .bx.s-red .box { background: var(--red); box-shadow: 0 12px 0 #9E1410, 0 26px 34px rgba(0,0,0,.4); }
+  .bx.s-plum .box { background: var(--plum); box-shadow: 0 12px 0 #3B163E, 0 26px 34px rgba(0,0,0,.4); }
+  .bx.s-white .box { background: #fff; color: var(--plum); box-shadow: 0 12px 0 #CFB5E2, 0 26px 34px rgba(0,0,0,.4); }
+  .bx.s-gold .box { background: var(--gold); color: var(--deep); box-shadow: 0 12px 0 #C9973F, 0 26px 34px rgba(0,0,0,.4); }
   .st { position: absolute; left: 70px; width: 940px; box-sizing: border-box; padding: 26px 40px; border-radius: 36px; background: rgba(255,255,255,.97);
         box-shadow: 0 20px 50px rgba(43,15,46,.4); display: flex; align-items: center; gap: 36px; color: var(--deep); }
   .st-l { flex: 0 0 360px; text-align: center; }
@@ -139,6 +241,35 @@
   .bf-shine { position: absolute; top: -50%; left: 0; width: 160px; height: 200%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent); transform: rotate(20deg); }
   .tl { position: absolute; text-align: center; }
   .tl .box { background: var(--plum); font-size: 38px; padding: 8px 24px 10px; border-radius: 14px; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+  /* depth: wall text between the camera and the presenter's cut-out */
+  .depth { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 1; }
+  /* 3D block letters (FB-20261103-02 "chapado"): extruded plum sides + cast shadow */
+  .dp { position: absolute; left: 0; right: 0; text-align: center; font-family: "Montserrat"; font-weight: 800; line-height: 1; color: #fff;
+        white-space: nowrap; transform-origin: 50% 35%;
+        text-shadow: 3px 4px 0 #EBD7F2, 6px 8px 0 #D9B8E6, 9px 12px 0 #C79AD9, 12px 16px 0 #A970BF, 15px 20px 0 #8A4A9E,
+                     18px 24px 0 #73377F, 21px 28px 0 #602963, 24px 32px 0 #4D1F50, 27px 36px 0 #3B163E, 40px 60px 50px rgba(43,15,46,.6); }
+  .fgcut { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 2; filter: drop-shadow(0 12px 26px rgba(43,15,46,.45)); }
+  /* frame break: explainer on top (z3), presenter card below with her cut-out head over its edge (z4) */
+  .frame { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 3; font-family: "Montserrat"; font-weight: 800; color: #fff; }
+  .frbg { position: absolute; inset: 0; background: radial-gradient(110% 70% at 50% 22%, #7B3A80 0%, var(--plum) 45%, var(--deep) 100%); }
+  .fr-svg { position: absolute; left: 0; top: 165px; width: 1080px; height: 643px; overflow: visible; }
+  .fr-net { fill: none; stroke: var(--gold); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 1 1.2; stroke-dashoffset: 1.1; }
+  .fr-bt { font-family: "Montserrat"; font-weight: 800; font-size: 44px; fill: var(--plum); }
+  .fr-title { top: 110px; } .fr-label { top: 640px; } .fr-sag { top: 110px; }
+  .fr-title .box { background: #fff; color: var(--plum); font-size: 54px; box-shadow: 0 10px 0 #CFB5E2, 0 22px 30px rgba(0,0,0,.4); }
+  .fr-label .box { background: var(--gold); color: var(--deep); font-size: 46px; box-shadow: 0 10px 0 #C9973F, 0 22px 30px rgba(0,0,0,.4); }
+  .fr-sag .box { background: var(--red); font-size: 46px; box-shadow: 0 10px 0 #9E1410, 0 22px 30px rgba(0,0,0,.4); }
+  .fr-hyd { top: 110px; } .fr-inside { top: 110px; }  /* not .fr-in: that is the fridge interior */
+  .fr-hyd .box { background: var(--lilac); color: var(--deep); font-size: 50px; box-shadow: 0 10px 0 #A970BF, 0 22px 30px rgba(0,0,0,.4); }
+  .fr-inside .box { background: var(--gold); color: var(--deep); font-size: 50px; box-shadow: 0 10px 0 #C9973F, 0 22px 30px rgba(0,0,0,.4); }
+  .fr-sk { font-family: "Montserrat"; font-weight: 800; font-size: 26px; fill: var(--deep); letter-spacing: 2px; }
+  .fr-drop { fill: #8FD3FF; stroke: #fff; stroke-width: 4; }
+  .fr-arr { fill: none; stroke: var(--gold); stroke-width: 20; stroke-linecap: round; stroke-dasharray: 1 1.2; stroke-dashoffset: 1.1; }
+  .fr-arrh { fill: var(--gold); }
+  .frw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 4; transform-origin: 0 0; pointer-events: none; }
+  .frv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .frfg { filter: drop-shadow(0 16px 26px rgba(43,15,46,.55)); }
+  .frb { position: absolute; box-sizing: border-box; border: 14px solid #fff; border-radius: 56px; box-shadow: 0 30px 60px rgba(0,0,0,.5); }
   .ck { position: absolute; left: 0; right: 0; top: 118px; display: flex; justify-content: center; gap: 16px; }
   .ck-i { display: flex; align-items: center; height: 62px; padding: 0 24px 0 8px; border-radius: 31px; background: rgba(43,15,46,.72);
           font-size: 36px; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
@@ -149,7 +280,7 @@
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="__TOTAL__">
-  <div id="camwrap">
+__CAMBG__  <div id="camwrap">
     <video id="cam" class="clip" src="assets/base.mp4" muted playsinline data-start="0" data-duration="__TOTAL__" data-track-index="0"></video>
   </div>
 __BODY__
@@ -168,6 +299,7 @@ const slam = (tl, el, t) => {  // stamp-like hit + short shake
 const toastHTML = (c) => '<div class="ti">' + (c.icon || "🛒") + '</div><div class="tt">' + c.title + '<small>' + c.sub + '</small></div><div class="tn">agora</div>';
 
 const PANELS = {
+  broll() {},  // plain B-roll split: the video and its shade are handled by the split itself
   title(tl, p, c) {
     tl.fromTo($$(p.id, ".t-title span"), { opacity: 0, y: 60, rotationX: -70 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.4, stagger: 0.045, ease: "back.out(1.8)" }, Math.max(p.a, c.title_at - 0.05));
     tl.fromTo($(p.id, ".t-title"), { scale: 1 }, { scale: 1.04, duration: p.b - p.a, ease: "none" }, p.a);
@@ -280,13 +412,196 @@ const LOWER = {
   },
 };
 
-const out = (tl, els, t) => tl.to(els.filter(Boolean), { opacity: 0, scale: 0.85, duration: 0.16, ease: "power2.in" }, t - 0.17);
-// keep an element alive between t0 and t1: back-and-forth `vars`, always an even number of half-cycles so it ends at rest
+const out = (tl, els, t) => tl.to(els.filter(Boolean), { opacity: 0, scale: 0.88, duration: 0.26, ease: "power2.in" }, t - 0.27);
+// keep an element alive between t0 and t1: back-and-forth `vars`, always an even number of half-cycles so it ends at rest.
+// Perspective is set, never tweened: tweening it up from 0 is what made elements lurch (FB-20261103-03). Start t0 only after the
+// entrance has finished, or the two tweens fight over the same property and the element jumps.
 const loop = (tl, el, vars, period, t0, t1) => {
+  const { transformPerspective: p, ...v } = vars;
   const n = Math.floor((t1 - t0) / period); const k = n - (n % 2);
-  if (k >= 2) tl.to(el, { ...vars, duration: period, repeat: k - 1, yoyo: true, ease: "sine.inOut" }, t0);
+  if (k < 2) return;
+  if (p) tl.set(el, { transformPerspective: p }, t0);
+  tl.to(el, { ...v, duration: period, repeat: k - 1, yoyo: true, ease: "sine.inOut" }, t0);
 };
+const SOFT = "power3.out";  // entrances: no overshoot on 3D turns, it reads as a wobble
 const FLOATS = {
+  inset(tl, f, c) {  // close selfie: she shrinks into a gold-framed card at the top, the content takes the space below
+    const card = document.getElementById(f.id + "-card");
+    tl.set(card, { opacity: 0 }, 0); tl.set(card, { opacity: 1 }, f.a); tl.set(card, { opacity: 0 }, f.b); tl.set($(f.id, ".in-bg"), { opacity: 1 }, f.a + 0.25);
+    tl.fromTo(card, { scale: 1.9, y: 260 }, { scale: 1, y: 0, duration: 0.45, ease: SOFT, immediateRender: false }, f.a);
+    tl.fromTo($(f.id, ".in-bg"), { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none", immediateRender: false }, f.a);
+    if (f.b < DATA.total - 0.2) {  // jumps back into the full frame (no hard cut)
+      tl.to([card, $(f.id, ".in-bg")], { opacity: 0, duration: 0.3, ease: "none" }, f.b - 0.3);  // dissolves back to the full frame (FB: the zoom-out exit looked broken)
+    }
+  },
+  bonus(tl, f, c) {  // the 7 approved list styles (2026-11-11)
+    const els = $$(f.id, ".bn-it"), st = c.style, n = els.length;
+    if (st === "grid") {  // title first, then each chip pops in when the ingredient goes in
+      tl.fromTo($(f.id, ".gh"), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: SOFT }, f.a + 0.15);
+      c.items.forEach((it, i) => tl.fromTo(els[i], { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: SOFT }, it.at - 0.1));
+    } else if (st === "checklist") {  // whole list shows dim, each item lights up and gets its green check when she says it
+      tl.fromTo(els, { opacity: 0, y: 30 }, { opacity: 0.5, y: 0, duration: 0.35, stagger: 0.06, ease: SOFT }, f.a + 0.05);
+      c.items.forEach((it, i) => {
+        // FB-20261126-01: light-up must not overlap the dim entrance on the same opacity (seek-based render flickered)
+        const t0 = Math.max(it.at - 0.05, f.a + 0.05 + 0.35 + 0.06 * i + 0.02);
+        tl.fromTo(els[i], { opacity: 0.5 }, { opacity: 1, duration: 0.15, immediateRender: false }, t0);
+        const ck = els[i].querySelector("i");
+        tl.fromTo(ck, { backgroundColor: "#e7e0ea", color: "rgba(255,255,255,0)", scale: 1 }, { backgroundColor: "#2BB673", color: "#ffffff", scale: 1.25, duration: 0.14, ease: "power2.out", immediateRender: false }, t0);
+        tl.fromTo(ck, { scale: 1.25 }, { scale: 1, duration: 0.18, ease: SOFT, immediateRender: false }, t0 + 0.15);
+      });
+    } else if (st === "price") {  // card slides in, red line strikes the old price, GRÁTIS slams
+      c.items.forEach((it, i) => {
+        tl.fromTo(els[i], { opacity: 0, x: 160 }, { opacity: 1, x: 0, duration: 0.4, ease: SOFT }, it.at - 0.1);
+        tl.fromTo(els[i].querySelector("em"), { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: "power2.inOut" }, it.at + 0.25);
+        tl.fromTo(els[i].querySelector("u"), { opacity: 0, scale: 2.2, rotation: -10 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.16, ease: "power3.in" }, it.at + 0.5);
+      });
+    } else if (st === "notify") {  // each one drops in from the top like a phone notification; older ones step down and shrink
+      const step = 170;
+      c.items.forEach((it, i) => {
+        tl.fromTo(els[i], { opacity: 0, y: -90, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "back.out(1.6)" }, it.at - 0.08);
+        for (let j = 0; j < i; j++) tl.to(els[j], { y: (i - j) * step, scale: 1 - 0.05 * (i - j), opacity: 1 - 0.12 * (i - j), duration: 0.32, ease: SOFT }, it.at - 0.08);
+      });
+    } else if (st === "gift") {  // opens like a lid: flips down from its top edge
+      c.items.forEach((it, i) => tl.fromTo(els[i], { opacity: 0, rotationX: -95, transformPerspective: 1100, transformOrigin: "50% 0%" }, { opacity: 1, rotationX: 0, transformPerspective: 1100, duration: 0.6, ease: SOFT }, it.at - 0.12));
+    } else if (st === "coupon") {  // slides in sideways; stub stays still (FB-20261111: the jolt looked like jitter)
+      c.items.forEach((it, i) => {
+        tl.fromTo(els[i], { opacity: 0, x: -220 }, { opacity: 1, x: 0, duration: 0.4, ease: SOFT }, it.at - 0.1);
+      });
+    } else if (st === "receipt") {  // the slip prints down, one line per item, total last
+      const rc = $(f.id, ".rc"), lines = $$(f.id, ".rc .l");
+      tl.fromTo(rc, { clipPath: "inset(0 0 100% 0)", y: -40 }, { clipPath: "inset(0 0 0% 0)", y: 0, duration: 0.6, ease: "power1.out" }, f.a + 0.05);
+      c.items.forEach((it, i) => tl.fromTo(lines[i], { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.2 }, it.at - 0.05));
+      tl.fromTo($(f.id, ".rc .tt"), { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.in" }, c.total_at || (c.items[n - 1].at + 0.6));
+      tl.set(els, { opacity: 1 }, f.a);
+    } else if (st === "fan") {  // cards are dealt one by one and open into a fan, like a hand of cards
+      // FB-20261126-02: 4+ cards ran off the screen edges; shrink and tighten the fan so the outer cards stay inside 1080
+      const sc = n >= 4 ? 0.78 : 1, step = n >= 4 ? 205 : 230, rot = n >= 4 ? 10 : 14;
+      c.items.forEach((it, i) => {
+        tl.fromTo(els[i], { opacity: 0, y: 500, rotation: 40, scale: sc }, { opacity: 1, y: 0, rotation: 0, scale: sc, duration: 0.45, ease: SOFT }, it.at - 0.1);
+        for (let j = 0; j <= i; j++) { const k = j - i / 2; tl.to(els[j], { rotation: k * rot, x: k * step, duration: 0.35, ease: SOFT }, it.at + 0.2); }
+      });
+    }
+    tl.to(els.concat($$(f.id, ".rc")), { opacity: 0, duration: 0.25 }, f.b - 0.27);
+  },
+  comment(tl, f, c) {  // IG comment: live pill drops in, the comment slides up, the heart gets a like
+    tl.fromTo($(f.id, ".cm-live"), { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, ease: SOFT, immediateRender: false }, c.at);
+    tl.fromTo($(f.id, ".cm-card"), { opacity: 0, y: 60, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: SOFT, immediateRender: false }, c.at + 0.3);
+    tl.fromTo($(f.id, ".cm-heart .on"), { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, c.like);
+    tl.to([$(f.id, ".cm-live"), $(f.id, ".cm-card")], { opacity: 0, duration: 0.25, ease: "none" }, f.b - 0.27);
+  },
+  score(tl, f, c) {  // vote tally: columns flip in, each vote lands on the word (number rolls up, +1 pops, a dot lights), the winner gets the crown
+    const cols = [...document.querySelectorAll("#" + f.id + " .sc-c")];
+    cols.forEach((col, j) => {
+      tl.fromTo(col, { opacity: 0, rotationX: -70, y: -40, transformPerspective: 900 },
+                     { opacity: 1, rotationX: 0, y: 0, transformPerspective: 900, duration: 0.55, ease: SOFT, immediateRender: false }, c.at + j * 0.12);
+      const ds = col.querySelectorAll(".sc-d"), dots = col.querySelectorAll(".sc-dot"), plus = col.querySelector(".sc-plus");
+      tl.set(ds[0], { opacity: 1 }, c.at);
+      c.hits[j].forEach((t, k) => {
+        tl.to(ds[k], { opacity: 0, y: -50, duration: 0.2, ease: "power2.in" }, t);
+        tl.fromTo(ds[k + 1], { opacity: 0, y: 50, scale: 1.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, t + 0.05);
+        tl.fromTo(dots[k], { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(3)", immediateRender: false }, t + 0.1);
+        tl.fromTo(plus, { opacity: 0, y: 20 }, { opacity: 1, y: -10, duration: 0.25, ease: SOFT, immediateRender: false }, t + 0.05);
+        tl.to(plus, { opacity: 0, y: -40, duration: 0.3, ease: "power2.in" }, t + 0.75);
+        tl.fromTo(col, { scale: 1, borderColor: "#CFB5E2" }, { scale: 1.08, borderColor: "#F7D88B", duration: 0.18, ease: "power2.out", immediateRender: false }, t);
+        tl.to(col, { scale: 1, borderColor: "#CFB5E2", duration: 0.45, ease: SOFT }, t + 0.5);
+      });
+    });
+    if (c.win) {
+      cols.forEach((col, j) => {
+        if (j === c.win.idx) {
+          tl.to(col, { scale: 1.1, borderColor: "#F7D88B", duration: 0.45, ease: SOFT }, c.win.at);
+          tl.fromTo(col.querySelector(".sc-crown"), { opacity: 0, y: -40, rotation: -20 },
+                    { opacity: 1, y: 0, rotation: 0, duration: 0.5, ease: "back.out(2.5)", immediateRender: false }, c.win.at + 0.1);
+        } else tl.to(col, { opacity: 0.55, scale: 0.94, duration: 0.45, ease: SOFT }, c.win.at);
+      });
+    }
+    tl.to(cols, { opacity: 0, duration: 0.3, ease: "none" }, f.b - 0.32);
+  },
+  note(tl, f, c) {  // appears like an IG text sticker: quick fade, no motion (the reference is static)
+    tl.fromTo($(f.id, ".note"), { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none", immediateRender: false }, c.at);
+  },
+  spot(tl, f, c) {  // the card lifts out of the art: tilts up from the screen plane, grows, glows, sways while she talks about it
+    const pop = document.getElementById(f.id + "-pop");
+    tl.fromTo($(f.id, ".sp-dim"), { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, c.at - 0.1);
+    tl.set(pop, { opacity: 0 }, 0); tl.set(pop, { opacity: 1 }, c.at - 0.1); tl.set(pop, { opacity: 0 }, f.b);  // glow only in its window
+    document.querySelectorAll('[id^="' + f.id + '-keep"]').forEach(k => {  // regions kept lit above the dim (presenter inset)
+      tl.set(k, { opacity: 0 }, 0); tl.fromTo(k, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, c.at - 0.1);
+      tl.to(k, { opacity: 0, duration: 0.3 }, f.b - 0.32);
+    });
+    tl.fromTo(pop, { scale: 1, rotationX: 0, y: 0, transformPerspective: 1100 },
+                   { scale: 1.16, rotationX: -14, y: -26, transformPerspective: 1100, duration: 0.55, ease: SOFT, immediateRender: false }, c.at - 0.1);
+    tl.to(pop, { rotationX: -6, duration: 0.5, ease: "sine.inOut" }, c.at + 0.45);
+    loop(tl, pop, { rotationY: 5 }, 1.7, c.at + 0.95, f.b - 0.4);
+    tl.to(pop, { scale: 1, rotationX: 0, rotationY: 0, y: 0, duration: 0.3, ease: "power2.in" }, f.b - 0.32);
+    tl.to($(f.id, ".sp-dim"), { opacity: 0, duration: 0.3 }, f.b - 0.32);
+  },
+  cutouts(tl, f, c) {  // each card enters on its own word; overlays on a card (value, pill) use the same entrances
+    const FROM = { right: { x: 160 }, left: { x: -160 }, up: { y: 50 }, drop: { y: -70 }, zoom: { scale: 0.88 }, stamp: { scale: 1.45 } };
+    c.items.forEach((it, k) => {
+      const el = document.getElementById(f.id + "-" + k), end = it.out || f.b;
+      tl.set(el, { opacity: 0 }, 0);
+      tl.fromTo(el, { opacity: 0, x: 0, y: 0, scale: 1, ...FROM[it.enter] }, { opacity: 1, x: 0, y: 0, scale: 1, duration: it.enter === "stamp" ? 0.4 : 0.5, ease: SOFT, immediateRender: false }, it.at);
+      if (it.pulse) loop(tl, el, { scale: 1.04 }, 0.9, it.at + 0.6, end - 0.35);
+      if (end < DATA.total - 0.2) tl.to(el, { opacity: 0, duration: 0.3, ease: "none" }, end - 0.3);
+      tl.set(el, { opacity: 0 }, end);
+    });
+  },
+  depth(tl, f, c) {  // swings down onto the wall in 3D, then sways and pushes in: the wall moves, she doesn't -> parallax
+    const el = $(f.id, ".dp");
+    tl.fromTo(el, { opacity: 0, rotationX: -60, rotationY: -15, y: -100, scale: 1.15, transformPerspective: 1600 },
+                  { opacity: 1, rotationX: 0, rotationY: 0, y: 0, scale: 1, transformPerspective: 1600, duration: 0.9, ease: SOFT }, c.at - 0.1);
+    tl.to(el, { scale: 1.06, duration: Math.max(0.3, f.b - c.at - 1.2), ease: "sine.inOut" }, c.at + 0.8);
+    loop(tl, el, { rotationY: 8, rotationX: 3 }, 2.2, c.at + 0.8, f.b - 0.4);
+    tl.to(el, { opacity: 0, rotationX: 45, y: -60, duration: 0.38, ease: "power2.in" }, f.b - 0.38);
+  },
+  frame(tl, f, c) {
+    const w = document.getElementById(f.id + "-w"), v = document.getElementById(f.id + "-v"), fg = document.getElementById(f.id + "-fg");
+    const [T, R, B, L] = c.clip, ins = (t, r, b, l, rd) => "inset(" + t + "px " + r + "px " + b + "px " + l + "px round " + rd + "px)";
+    const IN = 0.85, OUT = 0.55, nets = $$(f.id, ".fr-net"), blad = $(f.id, ".fr-blad");
+    // in: the whole shot glides into the card; the cut-out keeps everything above the card's top edge -> her head breaks the frame
+    tl.fromTo($(f.id, ".frbg"), { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, f.a);
+    tl.fromTo(w, { x: 0, y: 0, scale: 1, transformOrigin: "0 0" }, { x: c.tx, y: c.ty, scale: c.s, transformOrigin: "0 0", duration: IN, ease: "power3.inOut" }, f.a);
+    tl.fromTo(v, { clipPath: ins(0, 0, 0, 0, 0) }, { clipPath: ins(T, R, B, L, 56), duration: IN, ease: "power3.inOut" }, f.a);
+    tl.fromTo(fg, { clipPath: ins(0, 0, 0, 0, 0) }, { clipPath: ins(0, R, B, L, 56), duration: IN, ease: "power3.inOut" }, f.a);
+    tl.fromTo($(f.id, ".frb"), { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, f.a + IN - 0.3);
+    loop(tl, w, { y: c.ty - 10 }, 1.6, f.a + IN, f.b - OUT - 0.1);  // the card floats gently while up
+    const flip = (el, t) => tl.fromTo(el, { opacity: 0, rotationX: -70, transformPerspective: 800 }, { opacity: 1, rotationX: 0, transformPerspective: 800, duration: 0.55, ease: SOFT }, t - 0.1);
+    flip($(f.id, ".fr-title"), Math.max(c.title.at, f.a + 0.4));
+    if (c.diagram === "skin") {
+      // explainer: skin layers rise in, the cream's molecule drops onto them and bounces off (too big), only drops of water
+      // sink in (hydrates), then the molecule leaves and a gold arrow grows from the inside out
+      const mol = $(f.id, ".fr-mol"), lb = $(f.id, ".fr-label"), ti = $(f.id, ".fr-title");
+      tl.fromTo($(f.id, ".fr-skin"), { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.6, ease: SOFT }, f.a + 0.35);
+      tl.fromTo(mol, { opacity: 0, y: -280, scale: 0.75, transformOrigin: "50% 50%" }, { opacity: 1, y: 0, scale: 1, transformOrigin: "50% 50%", duration: 0.6, ease: "power2.in" }, c.molecule.at - 0.05);
+      tl.to(mol, { scaleY: 0.86, scaleX: 1.1, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" }, c.molecule.at + 0.55);  // lands: squash
+      tl.to(mol, { y: -80, duration: 0.32, yoyo: true, repeat: 1, ease: "power2.out" }, c.bounce.at);  // can't get through: bounces
+      flip(lb, c.label.at);
+      tl.to(ti, { opacity: 0, duration: 0.2 }, c.hydrate.at - 0.15);
+      flip($(f.id, ".fr-hyd"), c.hydrate.at);
+      tl.fromTo($$(f.id, ".fr-drop"), { opacity: 0, scale: 0, y: -40, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, y: 0, transformOrigin: "50% 50%", duration: 0.4, stagger: 0.07, ease: SOFT }, c.hydrate.at);
+      tl.to(mol, { opacity: 0.35, duration: 0.4 }, c.hydrate.at);
+      tl.to([lb, mol, $(f.id, ".fr-hyd")], { opacity: 0, duration: 0.25 }, c.inside.at - 0.2);  // the arrow needs the whole skin: label goes to the title slot
+      tl.to($(f.id, ".fr-arr"), { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, c.inside.at - 0.05);
+      tl.fromTo($(f.id, ".fr-arrh"), { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.3, ease: SOFT }, c.inside.at + 0.2);
+      flip($(f.id, ".fr-inside"), c.inside.at + 0.05);
+    } else {
+    // explainer: the net draws itself, the bladder settles on it, the label lands; then collagen drops and the net gives way
+    tl.to(nets, { strokeDashoffset: 0, duration: 0.8, stagger: 0.06, ease: "power2.inOut" }, c.net.at - 0.1);
+    tl.fromTo(blad, { opacity: 0, y: -160, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, y: 0, scale: 1, transformOrigin: "50% 50%", duration: 0.7, ease: SOFT }, c.bladder.at - 0.15);
+    flip($(f.id, ".fr-label"), c.label.at);
+    const paths = c.net.curves.concat(c.net.strands);
+    nets.forEach((p, i) => tl.to(p, { attr: { d: paths[i][1] }, stroke: "#FF5A52", duration: 0.7, ease: "power2.inOut" }, c.sag.at - 0.05));
+    tl.to(blad, { y: 120, duration: 0.7, ease: "power2.inOut" }, c.sag.at - 0.05);
+    tl.to([$(f.id, ".fr-label"), $(f.id, ".fr-title")], { opacity: 0, duration: 0.2 }, c.sag.at - 0.1);  // the warning takes the title slot
+    flip($(f.id, ".fr-sag"), c.sag.at + 0.1);
+    }
+    // out: back to full frame
+    tl.to($(f.id, ".frb"), { opacity: 0, duration: 0.15 }, f.b - OUT);
+    tl.to(w, { x: 0, y: 0, scale: 1, duration: OUT, ease: "power3.inOut" }, f.b - OUT);
+    tl.to(v, { clipPath: ins(0, 0, 0, 0, 0), duration: OUT, ease: "power3.inOut" }, f.b - OUT);
+    tl.to(fg, { clipPath: ins(0, 0, 0, 0, 0), duration: OUT, ease: "power3.inOut" }, f.b - OUT);
+    tl.to(document.querySelectorAll("#" + f.id + " > *"), { opacity: 0, duration: 0.3, ease: "power2.in" }, f.b - 0.32);
+  },
   lens(tl, f, c) {
     const v = document.getElementById(f.id + "-v"), ring = $(f.id, ".lens-ring"), pic = $(f.id, ".lens-pic");
     const cp = (r) => "circle(" + r + "px at " + c.cx + "px " + c.cy + "px)";
@@ -301,16 +616,20 @@ const FLOATS = {
   word(tl, f, c) {
     const w = $(f.id, ".fw-word");
     if (c.pre) tl.fromTo($(f.id, ".fw-pre"), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.26, ease: "power3.out" }, c.pre.at - 0.04);
-    tl.fromTo(w, { opacity: 0, scale: 0.4, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "back.out(2)" }, c.at - 0.04);
-    tl.fromTo(w, { y: 0 }, { y: -12, duration: Math.max(0.3, f.b - c.at - 0.5), ease: "sine.inOut" }, c.at + 0.3);
+    tl.fromTo(w, { opacity: 0, scale: 0.7, rotationX: -70, transformPerspective: 900 }, { opacity: 1, scale: 1, rotationX: 0, transformPerspective: 900, duration: 0.6, ease: SOFT }, c.at - 0.1);
+    tl.fromTo(w, { y: 0 }, { y: -12, duration: Math.max(0.3, f.b - c.at - 0.8), ease: "sine.inOut" }, c.at + 0.5);
+    loop(tl, w, { rotationY: 8 }, 1.8, c.at + 0.5, f.b - 0.3);
     if (c.sub) tl.fromTo($(f.id, ".fw-sub"), { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, c.sub.at - 0.04);
     out(tl, [$(f.id, ".fw")], f.b);
   },
   card(tl, f, c) {
     const v = document.getElementById(f.id + "-v"), chip = $(f.id, ".chip");
-    tl.fromTo(v, { opacity: 0, scale: 0.55, rotation: -9, y: 70 }, { opacity: 1, scale: 1, rotation: c.rot, y: 0, duration: 0.38, ease: "back.out(1.7)" }, f.a);
-    tl.to(v, { y: -12, duration: Math.max(0.3, f.b - f.a - 0.6), ease: "sine.inOut" }, f.a + 0.38);
-    if (chip) tl.fromTo(chip, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, ...pop }, c.chip.at - 0.04);
+    const E = 0.65;  // entrance length; idle motion starts only after it
+    if (c.enter === "flip") tl.fromTo(v, { opacity: 0, rotationY: -70, x: -120, transformPerspective: 1400 }, { opacity: 1, rotationY: 0, rotation: c.rot, x: 0, transformPerspective: 1400, duration: E, ease: SOFT }, f.a);
+    else tl.fromTo(v, { opacity: 0, scale: 0.7, rotation: -6, y: 60, transformPerspective: 1400 }, { opacity: 1, scale: 1, rotation: c.rot, y: 0, transformPerspective: 1400, duration: E, ease: SOFT }, f.a);
+    tl.to(v, { y: -12, duration: Math.max(0.3, f.b - f.a - E - 0.3), ease: "sine.inOut" }, f.a + E);
+    loop(tl, v, { rotationY: 7, rotationX: 3 }, 2.0, f.a + E, f.b - 0.3);  // card tilts in 3D while up
+    if (chip) tl.fromTo(chip, { opacity: 0, rotationX: -70, transformPerspective: 700 }, { opacity: 1, rotationX: 0, transformPerspective: 700, duration: 0.5, ease: SOFT }, c.chip.at - 0.08);
     out(tl, [v, chip], f.b);
   },
   boxes(tl, f, c) {
@@ -318,10 +637,10 @@ const FLOATS = {
     els.forEach((el, i) => {
       const it = c.items[i];
       if (it.style === "red") slam(tl, el, it.at);
-      else tl.fromTo(el, { opacity: 0, x: i % 2 ? 180 : -180 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, it.at - 0.05);
-      // stays alive while up: soft pulse + small tilt, out of phase per box, never enough to blur the text
-      loop(tl, el, { scale: it.style === "red" ? 1.07 : 1.045 }, 0.5, it.at + 0.4 + i * 0.12, f.b - 0.2);
-      loop(tl, el.querySelector(".box"), { rotation: i % 2 ? -1.6 : 1.6 }, 0.7, it.at + 0.45, f.b - 0.2);
+      else tl.fromTo(el, { opacity: 0, rotationX: -80, y: -30, transformPerspective: 900, transformOrigin: "50% 0%" },
+                         { opacity: 1, rotationX: 0, y: 0, transformPerspective: 900, duration: 0.6, ease: SOFT }, it.at - 0.12);  // flips down like a sign
+      // stays alive while up: slow 3D sway, out of phase per box, never enough to blur the text
+      loop(tl, el.querySelector(".box"), { rotationY: i % 2 ? -7 : 7, rotationX: 3, transformPerspective: 800 }, 1.8, it.at + 0.5 + i * 0.15, f.b - 0.3);
     });
     out(tl, els, f.b);
   },
@@ -374,7 +693,29 @@ function build() {
   const tl = gsap.timeline({ paused: true });
   // camera: presenter drops into the bottom half while a split panel is up (hard cut, approved)
   tl.set("#camwrap", { y: 0 }, 0);
-  for (const g of DATA.groups) { tl.set("#camwrap", { y: 960 - g.cy }, g.a); tl.set("#camwrap", { y: 0 }, g.b); }
+  if (DATA.reframe && DATA.reframe.length) {  // camera glides up when she leans in, so the fixed caption band stays clear of her chin
+    const R = DATA.reframe; tl.set("#camwrap", { y: -R[0][1] }, 0);
+    for (let i = 1; i < R.length; i++) if (R[i][1] !== R[i - 1][1]) tl.to("#camwrap", { y: -R[i][1], duration: R[i][0] - R[i - 1][0], ease: "sine.inOut" }, R[i - 1][0]);
+  }
+  if (DATA.pullback) tl.set("#camwrap", { scale: DATA.pullback, transformOrigin: "540px 0px", borderRadius: "0 0 40px 40px", overflow: "hidden" }, 0);  // IG safe zone: chin up
+  // split cam: a pre-positioned clip per group (compose.py "sg"), not a #camwrap move, which lagged the B-roll by 1-2 frames in the render
+  if (DATA.teaser) {  // cold open: slow push-in under a letterbox; snaps back on the flash/cut at "to"
+    const T = DATA.teaser, o = T.origin || [540, 640];
+    tl.fromTo("#camwrap", { scale: 1, transformOrigin: `${o[0]}px ${o[1]}px` }, { scale: T.zoom || 1.1, duration: T.to, ease: "none" }, 0);
+    tl.set("#camwrap", { scale: 1 }, T.to);
+    // FB-20261124-02 "diferencie mais": darker cinematic grade (never B&W), grain, and zoom pulses on the music hits
+    tl.set("#cam", { filter: T.grade || "contrast(1.2) brightness(.8) saturate(1.3) hue-rotate(-12deg)" }, 0);
+    tl.set("#cam", { filter: "none" }, T.to);
+    for (let i = 0; i * 2 / 30 < T.to; i++) tl.set("#teaser .tz-grain", { x: (i * 73) % 200, y: (i * 131) % 200 }, i * 2 / 30);  // grain shimmer, seek-safe
+    tl.set("#cam", { scale: 1, transformOrigin: `${o[0]}px ${o[1]}px` }, 0);
+    for (const h of T.hits || []) {  // .to pairs (not fromTo): seeking back before a hit restores scale 1
+      tl.to("#cam", { scale: 1.06, duration: 0.07, ease: "power2.out" }, h - 0.07);
+      tl.to("#cam", { scale: 1, duration: 0.5, ease: "power2.out" }, h);
+    }
+    tl.fromTo("#teaser .tz-top b", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.15);
+    tl.fromTo("#teaser .tz-bot b", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.6);
+    for (let t = 0.5; t < T.to - 0.3; t += 1) tl.fromTo("#teaser .tz-dot", { opacity: 1 }, { opacity: 0.15, duration: 0.5, ease: "none" }, t);
+  }
   for (const p of DATA.panels) PANELS[p.type](tl, p, p.cfg);
   for (const [k, c] of Object.entries(DATA.lower)) if (c) LOWER[k](tl, c);
   for (const f of DATA.floats || []) FLOATS[f.type](tl, f, f.cfg);
@@ -386,10 +727,21 @@ function build() {
     const el = document.createElement("div");
     el.className = "cap " + c.style;
     Object.assign(el.style, { top: (c.y - c.h / 2) + "px", fontSize: c.size + "px", lineHeight: c.h + "px" });
-    if (c.style === "E") {
+    if (c.cx && c.cx !== 540) Object.assign(el.style, c.cx < 540 ? { left: "30px", right: (30 + 2 * (540 - c.cx)) + "px" } : { left: (30 + 2 * (c.cx - 540)) + "px", right: "30px" });
+    if (c.style === "K") {  // karaoke caps (ref DffphAEBg-G): next words dim, spoken word on a box, said words stay white
+      const col = DATA.karaoke || "#650070";
+      const sps = c.words.map(w => { const sp = document.createElement("span"); sp.textContent = w.s; el.appendChild(sp); return sp; });
+      tl.fromTo(el, { y: 14 }, { y: 0, duration: 0.18, ease: "power2.out" }, c.a);
+      c.words.forEach((w, i) => {
+        const t = Math.max(c.a, w.t - 0.03), end = i + 1 < c.words.length ? c.words[i + 1].t - 0.03 : c.b;
+        tl.fromTo(sps[i], { opacity: 0.4, backgroundColor: "rgba(0,0,0,0)" }, { opacity: 1, backgroundColor: col, duration: 0.07, ease: "none", immediateRender: true }, t);
+        if (end < c.b) tl.to(sps[i], { backgroundColor: "rgba(0,0,0,0)", duration: 0.07, ease: "none" }, end);
+      });
+    } else if (c.style === "E") {
       const sp = document.createElement("span"); sp.textContent = c.text; el.appendChild(sp);
       if (K) Object.assign(sp.style, { background: K, padding: "0 .22em", borderRadius: ".18em" });
-      tl.fromTo(sp, { scale: 1.45, opacity: 0, filter: "blur(8px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, c.a);
+      tl.fromTo(sp, { scale: 1.15, opacity: 0, rotationX: -70, transformPerspective: 700 }, { scale: 1, opacity: 1, rotationX: 0, transformPerspective: 700, duration: 0.42, ease: SOFT }, c.a - 0.04);
+      loop(tl, sp, { rotationY: 6 }, 1.6, c.a + 0.4, c.b - 0.05);
     } else if (K) {
       const sps = c.words.map(w => { const sp = document.createElement("span"); sp.className = "kw"; sp.textContent = w.s; el.appendChild(sp); return sp; });
       tl.fromTo(sps, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, c.a);
@@ -401,7 +753,8 @@ function build() {
     } else {
       c.words.forEach(w => {
         const sp = document.createElement("span"); sp.textContent = w.s; el.appendChild(sp);
-        tl.fromTo(sp, { opacity: 0, y: 26, scale: 0.72 }, { opacity: 1, y: 0, scale: 1, duration: 0.18, ease: "back.out(2.2)" }, Math.max(c.a, w.t - 0.03));
+        tl.fromTo(sp, { opacity: 0, y: 20, scale: 0.9, rotationX: -70, transformPerspective: 600 },
+                      { opacity: 1, y: 0, scale: 1, rotationX: 0, transformPerspective: 600, duration: 0.32, ease: SOFT }, Math.max(c.a, w.t - 0.06));  // each word flips up in 3D
       });
     }
     caps.appendChild(el);

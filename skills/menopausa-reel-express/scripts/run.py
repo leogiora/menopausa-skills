@@ -30,7 +30,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("src"); ap.add_argument("--drop", default="")
     ap.add_argument("--from", dest="start", choices=STAGES, default="cut")
-    ap.add_argument("--snap", default=""); ap.add_argument("--workers", default="6")
+    ap.add_argument("--snap", default=""); ap.add_argument("--workers", default="10")  # 12-core machine: 10 measured 14% faster than 6 (IMG_4465)
     a = ap.parse_args()
     py = [sys.executable, "-X", "utf8"]
     t0 = time.time()
@@ -54,7 +54,9 @@ def main():
     step("mix", py + [str(S / "mix.py")])
     sync = step("sync", py + [str(S / "sync_check.py"), "final.mp4"])
     offs = [int(l.split("audio offset")[1].split("ms")[0]) for l in sync if "audio offset" in l]
-    if max(offs) - min(offs) > 10 or abs(sum(offs) / len(offs) - 33) > 20:
+    keep = json.load(open(EDIT / "mix.json")).get("keep_audio") if (EDIT / "mix.json").exists() else False
+    expect = 0 if keep else 33  # original audio kept: no per-segment +1 frame shift
+    if max(offs) - min(offs) > 10 or abs(sum(offs) / len(offs) - expect) > 20:
         print("\n".join(sync)); raise SystemExit("A/V SYNC DRIFT")
     loud = subprocess.run(["ffmpeg", "-i", "final.mp4", "-af", "ebur128=peak=true", "-f", "null", "-"], cwd=EDIT, capture_output=True, text=True).stderr
     lufs = [l.strip() for l in loud.splitlines() if l.strip().startswith(("I:", "Peak:"))][-2:]
