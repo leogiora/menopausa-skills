@@ -894,7 +894,7 @@ def assets():
     if any(j.wait() for j in jobs):  # B-roll cuts run in parallel
         raise SystemExit("B-roll extraction failed")
     cache = EDIT / "fg"; cache.mkdir(exist_ok=True)
-    venv = Path.home() / ".cache/rvm/venv/Scripts/python.exe"  # onnxruntime-directml: matting on the GPU (~5x faster)
+    venv = Path.home() / (".cache/rvm/venv/Scripts/python.exe" if sys.platform == "win32" else ".cache/rvm/venv/bin/python")  # onnxruntime-directml: matting on the GPU (~5x faster)
     py = str(venv) if venv.exists() else sys.executable
     for fid, a0, dur, ds in FG_CUTS:  # ~5.7 fps on the GPU, cached by window: reruns only cut what changed. One at a time: the GPU is
         out = cache / f"rvm-{a0:.3f}-{dur:.3f}-{ds}.webm"  # already full with one window (3 in parallel measured no faster)

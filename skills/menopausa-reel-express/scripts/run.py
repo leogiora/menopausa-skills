@@ -30,7 +30,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("src"); ap.add_argument("--drop", default="")
     ap.add_argument("--from", dest="start", choices=STAGES, default="cut")
-    ap.add_argument("--snap", default=""); ap.add_argument("--workers", default="10")  # 12-core machine: 10 measured 14% faster than 6 (IMG_4465)
+    ap.add_argument("--snap", default=""); ap.add_argument("--workers", default=str(max(2, min(10, (__import__("os").cpu_count() or 4) - 2))))  # 12-core machine: 10 measured 14% faster than 6 (IMG_4465)
     a = ap.parse_args()
     py = [sys.executable, "-X", "utf8"]
     t0 = time.time()

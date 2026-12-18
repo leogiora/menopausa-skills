@@ -53,7 +53,7 @@ def median3(a, b, c):
 
 def main(src, out, downsample=0.25):
     so = ort.SessionOptions(); so.enable_mem_pattern = False; so.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL  # DirectML needs both
-    gpu = [p for p in ("DmlExecutionProvider", "CUDAExecutionProvider") if p in ort.get_available_providers()]
+    gpu = [p for p in ("DmlExecutionProvider", "CUDAExecutionProvider", "CoreMLExecutionProvider") if p in ort.get_available_providers()]
     sess = ort.InferenceSession(str(MODEL), so, providers=gpu + ["CPUExecutionProvider"])
     head = []  # streamed, not loaded: a 14 s window at 1080x1920 would be ~2.6 GB in RAM
     for f in frames(src):

@@ -17,7 +17,10 @@ Padrão atual (18/12/2026): legenda `karaoke_caps` roxa, trilha `bombinsound-hip
 - **B-rolls** (3,3 GB, maior que o limite do GitHub): copie `Brolls - Menopausa` por pen drive ou Drive para `C:\Users\<você>\Downloads\Brolls - Menopausa`.
 - **Chave da ElevenLabs:** crie `skills\video-use\.env` com `ELEVENLABS_API_KEY=...` (modelo em `.env.example`). Também pode definir a variável de ambiente `ELEVENLABS_API_KEY` no Windows.
 
-## Instalar na outra máquina
+## Instalar no Mac
+Siga **[INSTALAR-MAC.md](INSTALAR-MAC.md)**: abra o Claude Code no Mac e peça "leia o INSTALAR-MAC.md de menopausa-skills e instale tudo".
+
+## Instalar em outro Windows
 Pré-requisitos: Claude Code, Git, Python 3.11+, Node 22+, ffmpeg no PATH.
 
 ```bash

@@ -11,7 +11,11 @@ from pathlib import Path
 
 EDIT = Path.cwd()
 SKILL = Path(__file__).resolve().parent.parent
-ASSETS = Path(r"C:\Edição\1. Menopausa Cancelada\01. Assets")
+import os
+# Trilhas da equipe: MENOPAUSA_ASSETS > pasta do Windows > ~/Menopausa Cancelada/01. Assets (Mac)
+_CANDS = [Path(os.environ["MENOPAUSA_ASSETS"])] if os.environ.get("MENOPAUSA_ASSETS") else []
+_CANDS += [Path(r"C:\Edição\1. Menopausa Cancelada\01. Assets"), Path.home() / "Menopausa Cancelada/01. Assets"]
+ASSETS = next((p for p in _CANDS if p.exists()), _CANDS[0])
 sys.path.insert(0, str(Path.home() / ".claude/skills/video-use/helpers"))
 import render  # noqa: E402
 
